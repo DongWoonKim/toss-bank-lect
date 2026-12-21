@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. JDK · JRE · JVM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--line:#ccc;--soft:#f4f4f4;--mute:#666;--accent:#e76f00;--jvm:#e76f00;--jre:#5382a1;--jdk:#1b2a38}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Red Hat Text","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7.5vw,92px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+p{margin:0 0 12px}
+code{font-family:"Red Hat Mono",ui-monospace,monospace;font-weight:600;background:var(--soft);padding:1px 7px}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.band+.band{padding-top:0}
+section[id]{scroll-margin-top:56px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font:600 14px "Red Hat Mono","Noto Sans KR",monospace;padding:6px 12px;border:1.5px solid transparent}
+nav a:hover,nav a.on{border-color:var(--ink)}
+
+.eyebrow{font:600 16px "Red Hat Mono",monospace;color:var(--accent)}
+.hero h1 span{color:var(--accent)}
+.hero .lead{font-size:clamp(19px,2.2vw,24px);margin-top:20px;max-width:30em}
+
+.sec{border-top:2px solid var(--ink);padding-top:28px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.num{font:600 18px "Red Hat Mono",monospace;color:var(--accent)}
+.big{font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.5;max-width:28em;margin-bottom:24px}
+.big b{color:var(--accent)}
+
+/* compile flow */
+.flow{display:grid;grid-template-columns:auto auto auto auto auto;align-items:center;margin:8px 0}
+.box{border:2px solid var(--ink);padding:18px 16px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:center}
+.box b{font:700 19px "Red Hat Mono",monospace}
+.box small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.box.dark{background:var(--ink);color:#fff}
+.box.dark small{color:#bbb}
+.arr{text-align:center;padding:0 10px;font:600 14px "Red Hat Mono",monospace;color:var(--accent);white-space:nowrap}
+.arr::after{content:"";display:block;height:3px;background:var(--accent);margin-top:6px}
+.arr span::after{content:" ▶"}
+
+/* os fan-out */
+.os{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,2fr);gap:20px;align-items:center;margin-top:32px}
+.os .class{border:2px solid var(--ink);padding:22px;text-align:center}
+.os .class b{font:700 22px "Red Hat Mono",monospace;display:block}
+.os .fan{font-size:30px;color:var(--accent);font-weight:800}
+.os ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.os li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;border:2px solid var(--ink);padding:12px 16px;font-weight:700}
+.os li em{font-style:normal;color:var(--accent);font-family:"Red Hat Mono",monospace;font-size:14px}
+.os li span:last-child{text-align:right;color:var(--mute);font-weight:500;font-size:15px}
+
+/* concept cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:2px solid var(--ink);padding:26px;display:flex;flex-direction:column}
+.card .tag{align-self:flex-start;font:700 13px "Red Hat Mono",monospace;color:#fff;padding:3px 10px;margin-bottom:14px}
+.card h3{font-size:34px;margin-bottom:4px}
+.card .full{font:600 14px "Red Hat Mono",monospace;color:var(--mute);margin-bottom:16px}
+.card .formula{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
+.card p{font-size:16.5px}
+.who{display:inline-block;font-size:14px;font-weight:700;background:var(--soft);padding:4px 10px;margin-top:10px}
+
+/* nesting */
+.nest-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.nest{border:3px solid var(--jdk);padding:16px;background:#fff}
+.nest .lbl{font:800 20px "Red Hat Display",sans-serif;margin-bottom:4px}
+.nest .sub{font-size:14px;color:var(--mute);margin-bottom:12px}
+.nest .tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.nest .tools span{font:600 13px "Red Hat Mono",monospace;border:1.5px solid var(--jdk);padding:2px 8px}
+.jdk{border-color:var(--jdk)} .jdk>.lbl{color:var(--jdk)}
+.jre{border-color:var(--jre);background:#f3f7fa} .jre>.lbl{color:var(--jre)}
+.jre .tools span{border-color:var(--jre)}
+.jvm{border-color:var(--jvm);background:#fff4ea;text-align:center;padding:24px 16px} .jvm>.lbl{color:var(--jvm);margin:0}
+.jvm .sub{margin:4px 0 0}
+.nest-text p{font-size:19px}
+.nest-text b.k{font-family:"Red Hat Mono",monospace}
+
+/* why */
+.callout{border:2px solid var(--ink);padding:22px 26px;margin-top:24px;font-size:20px;font-weight:700}
+.callout code{font-size:18px}
+.callout .hl{color:var(--accent)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.links a{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--ink);padding:18px 22px;text-decoration:none;color:var(--ink);font:800 20px "Red Hat Display","Noto Sans KR",sans-serif}
+.links a span{font:600 14px "Red Hat Mono",monospace;color:var(--accent)}
+.links a:hover{background:var(--ink);color:#fff}
+
+@media(max-width:900px){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .arr{padding:10px 0}.arr::after{display:none}.arr span::after{content:" ▼"}
+  .os,.cards,.nest-wrap,.links{grid-template-columns:minmax(0,1fr)}
+  .os .fan{text-align:center;transform:rotate(90deg)}
+}
+@media print{nav{display:none}.band{padding:24px}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#bytecode">바이트코드</a>
+  <a href="#three">JVM · JRE · JDK</a>
+  <a href="#nest">포함 관계</a>
+  <a href="#why">왜 JDK?</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <p class="eyebrow">CHAPTER 02</p>
+  <h1>JDK <span>·</span> JRE <span>·</span> JVM</h1>
+  <p class="lead">Java를 설치하기 전에, 내가 설치하는 게 무엇인지부터 알고 갑니다.</p>
+</div></header>
+
+<!-- 01 -->
+<section class="band" id="bytecode"><div class="wrap sec">
+  <div class="sec-head"><span class="num">01</span><h2>한 번 작성하면, 어디서든 실행</h2></div>
+  <p class="big">Java 코드는 바로 기계어가 되지 않는다.<br>먼저 <b>바이트코드(.class)</b>라는 중간 단계로 바뀐다.</p>
+
+  <div class="flow">
+    <div class="box"><b>Hello.java</b><small>사람이 쓴 코드</small></div>
+    <div class="arr"><span>javac 컴파일</span></div>
+    <div class="box"><b>Hello.class</b><small>바이트코드 · OS 상관없이 동일</small></div>
+    <div class="arr"><span>java 실행</span></div>
+    <div class="box dark"><b>JVM</b><small>OS에 맞는 기계어로 번역</small></div>
+  </div>
+
+  <div class="os">
+    <div class="class"><b>Hello.class</b><small>바이트코드는 하나</small></div>
+    <div class="fan">⇉</div>
+    <ul>
+      <li><span>Windows용 JVM</span><em>→</em><span>Windows 기계어</span></li>
+      <li><span>Mac용 JVM</span><em>→</em><span>Mac 기계어</span></li>
+      <li><span>Linux용 JVM</span><em>→</em><span>Linux 기계어</span></li>
+    </ul>
+  </div>
+  <p style="margin-top:20px">바이트코드는 하나지만 JVM은 OS마다 따로 있다. 그래서 Java는 <b>운영체제를 가리지 않는다.</b></p>
+</div></section>
+
+<!-- 02 -->
+<section class="band" id="three"><div class="wrap sec">
+  <div class="sec-head"><span class="num">02</span><h2>JVM · JRE · JDK</h2></div>
+  <div class="cards">
+    <div class="card">
+      <span class="tag" style="background:var(--jvm)">엔진</span>
+      <h3>JVM</h3>
+      <p class="full">Java Virtual Machine</p>
+      <p>운영체제마다 다르게 설치되는 일종의 <b>"가상 컴퓨터"</b>.</p>
+      <p>어떤 OS든 같은 바이트코드를 받아서, <b>그 OS에 맞는 기계어로 실시간 번역해 실행</b>한다.</p>
+      <p class="formula">Java 코드를 실제로 "돌아가게" 하는 엔진</p>
+    </div>
+    <div class="card">
+      <span class="tag" style="background:var(--jre)">실행 세트</span>
+      <h3>JRE</h3>
+      <p class="full">Java Runtime Environment</p>
+      <p>JVM만으로는 프로그램이 못 돈다. <code>System.out.println</code> 같은 <b>표준 라이브러리</b>가 함께 있어야 한다.</p>
+      <span class="who">남이 만든 Java 프로그램을 쓰기만 한다면 → JRE면 충분</span>
+      <p class="formula">JRE = JVM + 표준 라이브러리</p>
+    </div>
+    <div class="card">
+      <span class="tag" style="background:var(--jdk)">개발 도구</span>
+      <h3>JDK</h3>
+      <p class="full">Java Development Kit</p>
+      <p>내가 쓴 <code>.java</code>를 <code>.class</code>로 바꾸는 <b>컴파일러 javac</b>는 JRE에 없다.</p>
+      <p>javac, 디버거 jdb, javadoc, jar 등 <b>개발 도구가 전부 들어 있는 가장 큰 묶음</b>.</p>
+      <p class="formula">JDK = JRE + 개발 도구</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section class="band" id="nest"><div class="wrap sec">
+  <div class="sec-head"><span class="num">03</span><h2>셋은 포함 관계다</h2></div>
+  <div class="nest-wrap">
+    <div class="nest jdk">
+      <div class="lbl">JDK</div>
+      <div class="sub">개발할 때 필요한 전부</div>
+      <div class="tools"><span>javac</span><span>jdb</span><span>javadoc</span><span>jar</span></div>
+      <div class="nest jre">
+        <div class="lbl">JRE</div>
+        <div class="sub">실행할 때 필요한 세트</div>
+        <div class="tools"><span>표준 라이브러리</span><span>실행 파일</span></div>
+        <div class="nest jvm">
+          <div class="lbl">JVM</div>
+          <div class="sub">바이트코드를 실행하는 엔진</div>
+        </div>
+      </div>
+    </div>
+    <div class="nest-text">
+      <p>세 가지는 따로 떨어진 게 아니다.</p>
+      <p><b class="k" style="color:var(--jdk)">JDK</b>가 <b class="k" style="color:var(--jre)">JRE</b>를 품고,<br><b class="k" style="color:var(--jre)">JRE</b>가 <b class="k" style="color:var(--jvm)">JVM</b>을 품는다.</p>
+      <p style="color:var(--mute);font-size:16px">JDK를 설치하면 JRE와 JVM은 자동으로 함께 들어온다.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 -->
+<section class="band" id="why"><div class="wrap sec">
+  <div class="sec-head"><span class="num">04</span><h2>그래서, 왜 JDK를 설치하나?</h2></div>
+  <div class="flow">
+    <div class="box"><b>Hello.java</b><small>내가 쓴 코드</small></div>
+    <div class="arr"><span>javac</span></div>
+    <div class="box"><b>Hello.class</b><small>바이트코드</small></div>
+    <div class="arr"><span>java</span></div>
+    <div class="box dark"><b>화면 출력</b><small>JVM이 실행</small></div>
+  </div>
+  <div class="callout"><code>.java</code>를 <code>.class</code>로 바꾸는 <code>javac</code>는 <span class="hl">JRE에는 없고 JDK에만</span> 있다.<br>우리는 코드를 <b>만드는 사람</b>이니까, JDK가 필요하다.</div>
+
+  <h2 style="font-size:24px;margin-top:44px">JDK 설치하기</h2>
+  <div class="links">
+    <a href="https://melodyblue.tistory.com/31" target="_blank" rel="noopener">Mac <span>설치 가이드 ↗</span></a>
+    <a href="https://m.blog.naver.com/paranglife/224237841344" target="_blank" rel="noopener">Windows <span>설치 가이드 ↗</span></a>
+  </div>
+</div></section>
+
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
