@@ -76,10 +76,26 @@ public class E_operator {
 
         // 두 문자열을 비교할 때는 비교 연산자 '==' 대신 equals()라는 메서드를 사용해야한다.
         System.out.println(str1.equals(str2));
+    }
+
+    // 논리 연산자
+    // && : 그리고(AND) - 모두 true일 때, true
+    // || : 또는(OR) - 둘 중 하나만 true여도 true
+    // ! : 논리 부정 연산 - x가 true 일 때, !x는 false
+    public static void exam5() {
+
+        boolean a = true;
+        boolean b = false;
+        boolean c = true;
+
+        System.out.println("a && b : " + (a && b));
+        System.out.println("c && a : " + (c && a));
+        System.out.println("a || b : " + (a || b));
+        System.out.println("!a : " + !a);
 
     }
 
     static void main(String[] args) {
-        exam4();
+        exam5();
     }
 }
