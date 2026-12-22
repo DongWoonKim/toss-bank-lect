@@ -33,6 +33,21 @@ public class E_operator {
         System.out.println("후위형 : " + i++);
         System.out.println(i);
 
+        i = i + 1;
+        i += 1;
+        System.out.println("i = " + i);
+
+        i = 5;
+        System.out.println("=== 감소 ===");
+        System.out.println("전위형 : " + --i);
+        System.out.println(i);
+        System.out.println("후위형 : " + i--);
+        System.out.println(i);
+
+        i = i - 1;
+        i -= 1;
+        System.out.println("i = " + i);
+
     }
 
     static void main(String[] args) {
