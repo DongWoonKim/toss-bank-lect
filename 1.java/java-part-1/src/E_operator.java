@@ -22,9 +22,20 @@ public class E_operator {
         System.out.printf("%d %% %d = %f\n", a, b, (float)a%b);
     }
 
-    
+    // 단항 연산자
+    public static void exam2() {
+        // 증감 연산자 : 피연산자의 값을 1 증가시킨다.
+        // i = i + 1; => i += 1;
+        int i = 5;
+        System.out.println("=== 증감 ===");
+        System.out.println("전위형 : " + ++i);
+        System.out.println(i);
+        System.out.println("후위형 : " + i++);
+        System.out.println(i);
+
+    }
 
     static void main(String[] args) {
-        exam1();
+        exam2();
     }
 }
