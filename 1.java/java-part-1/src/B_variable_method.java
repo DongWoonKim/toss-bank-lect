@@ -79,6 +79,20 @@ public class B_variable_method {
         myChar = 66 - 1;
         System.out.println("myChar : " + myChar);
 
+        boolean myBoolean = true;
+        System.out.println("myBoolean : " + myBoolean);
+        myBoolean = false;
+        System.out.println("myBoolean : " + myBoolean);
+
+        // 상수
+        final float PI = 3.14f;
+        System.out.println("PI : " + PI);
+        final double D_PI = 3.1415926535;
+        System.out.println("D_PI : " + D_PI);
+
+        // 문자열
+        String str = "Hello World!";
+        System.out.println("str : " + str);
 
     }
 
