@@ -24,9 +24,31 @@
 // - 기본형 : 논리형(boolean), 문자형(char), 정수형(byte, short, int, long), 실수형(float, double)
 // - 참조형 : 객체의 주소를 저장한다. 기본형을 제외한 나머지 타입(String, new,...)
 
+// * 기본형
+
 
 public class B_variable_method {
-    static void main(String[] args) {
 
+    // * 함수 : 프로그래밍에서 특정 작업을 수행하기 위해 작성된 코드의 묶음
+    /*
+        1. 함수 선언 : 함수의 이름과 특성을 정의하는 부분
+        2. 매개 변수(파라미터) : 매개변수는 함수가 작업을 수행하는 데 필요한 입력값을 전달받는 부분
+        3. 반환 타입 : 함수가 어떤 값을 반환할지를 정의하는 부분
+     */
+    public static void exam1() {
+        // 수행할 내용
+        byte myByte = 127;
+        System.out.println("myByte : " + myByte);
+
+        short myShort = 32767;
+        System.out.println("myShort : " + myShort);
+
+        int age = 20;
+        System.out.println("age : " + age);
+    }
+
+    static void main(String[] args) {
+        // 함수 호출
+        exam1();
     }
 }
