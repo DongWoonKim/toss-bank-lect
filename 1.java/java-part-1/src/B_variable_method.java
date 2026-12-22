@@ -25,6 +25,25 @@
 // - 참조형 : 객체의 주소를 저장한다. 기본형을 제외한 나머지 타입(String, new,...)
 
 // * 기본형
+// - 논리형 : boolean
+// true 와 false 중 하나를 값으로 갖으며, 조건식과 논리적 계산에 사용된다.
+// 크기 : 1byte
+// 범위 : -
+// - 문자형 : char
+// 크기 : 2byte
+// 범위 : 0 ~65,535
+// - 정수형 : byte, short, int, long
+// 정수를 저장하는데 사용된다.
+// byte는 이진데이터를 다룰 때, short은 C언어와의 화환을 위해 추가되었다.
+// 크기 : byte(1byte - 8bit), short(2byte), int(4byte), long(8byte)
+// 범위 : byte(-128 ~ 127), short(-32,768 ~ 32,767), int(약 20억), long()
+// - 실수형 : float, double
+// 실수를 저장하는데 사용된다.
+// 크기 : float(4byte), double(8byte)
+
+// * 상수(Constant) : 변수와 마찬가지로 '값을 저장할 수 있는 공간'이지만,
+// 변수와 달리 한번 값을 저장하면 다른 값으로 변경할 수 없다.
+// 변수 타입 앞에 'final'을 붙여주면 된다.
 
 
 public class B_variable_method {
