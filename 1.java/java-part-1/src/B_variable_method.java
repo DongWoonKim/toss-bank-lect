@@ -36,15 +36,14 @@
 // 정수를 저장하는데 사용된다.
 // byte는 이진데이터를 다룰 때, short은 C언어와의 화환을 위해 추가되었다.
 // 크기 : byte(1byte - 8bit), short(2byte), int(4byte), long(8byte)
-// 범위 : byte(-128 ~ 127), short(-32,768 ~ 32,767), int(약 20억), long()
+// 범위 : byte(-128 ~ 127), short(-32,768 ~ 32,767), int(-2,147,483,648 ~ 2,147,483,647 -> 약 20억), long(-9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807)
 // - 실수형 : float, double
 // 실수를 저장하는데 사용된다.
 // 크기 : float(4byte), double(8byte)
+// 범위 : float(1.4E-45 ~ 3.4028235E38 (정밀도 약 6~7자리)), double(4.9E-324 ~ 1.7976931348623157E308 (정밀도 약 15~16자리)
 
 // * 상수(Constant) : 변수와 마찬가지로 '값을 저장할 수 있는 공간'이지만,
 // 변수와 달리 한번 값을 저장하면 다른 값으로 변경할 수 없다.
-// 변수 타입 앞에 'final'을 붙여주면 된다.
-
 
 public class B_variable_method {
 
@@ -64,6 +63,23 @@ public class B_variable_method {
 
         int age = 20;
         System.out.println("age : " + age);
+
+        int num1 = 100;
+        System.out.println("num1 : " + num1);
+        num1 = 200;
+        System.out.println("num1 : " + num1);
+        num1 = 200 + 300;
+        System.out.println("num1 : " + num1);
+
+        long myLong = 1234567890123456789L;
+        System.out.println("myLong : " + myLong);
+
+        char myChar = 'a';
+        System.out.println("myChar : " + myChar);
+        myChar = 66 - 1;
+        System.out.println("myChar : " + myChar);
+
+
     }
 
     static void main(String[] args) {
