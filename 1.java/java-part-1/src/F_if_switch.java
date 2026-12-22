@@ -55,6 +55,30 @@ public class F_if_switch {
 
     }
 
+    // 중첩 if
+    public static void exam4() {
+
+        System.out.println("점수를 입력해주세요.");
+        Scanner sc = new Scanner(System.in);
+        int score = sc.nextInt();
+
+        if (score >= 90) {
+            if (score >= 95) {
+                System.out.println("A++학점입니다.");
+            }
+            System.out.println("A학점입니다.");
+        } else if (score >= 80) {
+            System.out.println("B학점입니다.");
+        } else if (score >= 70) {
+            System.out.println("C학점입니다.");
+        } else if (score >= 60) {
+            System.out.println("D학점입니다.");
+        } else {
+            System.out.println("F학점합니다.");
+        }
+
+    }
+
     static void main(String[] args) {
         exam2();
     }
