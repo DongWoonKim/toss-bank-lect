@@ -23,7 +23,22 @@ public class G_loop {
         }
     }
 
+    // 중첩
+    public static void exam3() {
+        for ( int i = 1; i <= 3; i++ ) {
+            System.out.println("i = " + i);
+            for ( int j = 3; j > 0; j-- ) {
+                System.out.println("j = " + j);
+            }
+        }
+    }
+
+    // 구구단 : 2단 ~ 9단까지를 출력
+    public static void practice1() {
+        
+    }
+
     static void main(String[] args) {
-        exam2();
+        exam3();
     }
 }
