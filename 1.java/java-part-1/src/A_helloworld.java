@@ -20,6 +20,15 @@
 // 동적로딩 : 자바처럼 실행 중에 클래스가 처음 참조되는 시점에 ClassLoader가 .class 파일을 찾아 JVM메모리에 로딩하는 방식.
 
 // 동작 과정
+// 자바의 클래스 로딩은 보통 3단계로 이루어진다.
+// 1. loading : .class 파일을 찾아서 JVM 메모리에 가져온다.
+// 2. linking : 검증 -> 준비 -> 해석
+// 3. initializing : static 변수 초기화, static 블록 실행
+
+// 클래스가 로딩되는 대표적인 시점
+
+
+// JVM
 
 
 public class A_helloworld {
