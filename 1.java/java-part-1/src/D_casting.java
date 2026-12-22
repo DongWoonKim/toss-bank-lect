@@ -39,6 +39,6 @@ public class D_casting {
         System.out.println(n4);
         float f2 = n4;
         System.out.println(f2);
-        
+
     }
 }
