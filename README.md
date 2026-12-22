@@ -7,7 +7,7 @@
 >
 > #### 🚀 답을 찾아가는 그 과정에서, 진짜 성장이 시작됩니다.
 
-> 📋 **과제 :**
+> 📋 [과제(click)](https://github.com/DongWoonKim/toss-bank-lect/tree/master/00.%EA%B3%BC%EC%A0%9C)
 
 ---
 
