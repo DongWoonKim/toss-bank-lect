@@ -79,6 +79,32 @@ public class F_if_switch {
 
     }
 
+    // switch-case
+    // - switch : 조건식 결과값은 결과값이 반드시 정수 또는 문자열이어야한다.
+    // - case : 정수 상수만 가능하며, 중복되지 않아야한다.
+    public static void exam5() {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("음료수 번호를 누르세요.");
+        System.out.println("[1]콜라 [2]사이다 [3]환타");
+        int menuNum = sc.nextInt();
+
+        switch (menuNum) {
+            case 1:
+                System.out.println("콜라가 나왔습니다.");
+                break;
+            case 2:
+                System.out.println("사이다가 나왔습니다.");
+                break;
+            case 3:
+                System.out.println("환타가 나왔습니다.");
+                break;
+            default:
+                System.out.println("잘 못 누르셨습니다.");
+        }
+
+    }
+
     static void main(String[] args) {
         exam2();
     }
