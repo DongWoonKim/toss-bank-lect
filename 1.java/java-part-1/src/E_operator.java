@@ -59,7 +59,22 @@ public class E_operator {
         System.out.printf("'A' + 1 != 'B' \t %b\n", 'A' + 1 != 'B');
     }
 
+    // 문자열 비교
+    public static void exam4() {
+
+        String str1 = new String("Hello");
+        String str2 = new String("Hello");
+        System.out.println(str1 == str2);
+
+        String str3 = "Hello";
+        String str4 = "Hello";
+        System.out.println(str3 == str4);
+
+        System.out.println(str1.equals(str2));
+
+    }
+
     static void main(String[] args) {
-        exam3();
+        exam4();
     }
 }
