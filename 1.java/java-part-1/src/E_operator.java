@@ -65,11 +65,16 @@ public class E_operator {
         String str1 = new String("Hello");
         String str2 = new String("Hello");
         System.out.println(str1 == str2);
+        // &456(주소) -> Hello -> str1
+        // &789(주소) -> Hello -> str2
 
         String str3 = "Hello";
         String str4 = "Hello";
         System.out.println(str3 == str4);
+        // &123 -> Hello -> str3
+        // &123 -> Hello -> str4
 
+        // 두 문자열을 비교할 때는 비교 연산자 '==' 대신 equals()라는 메서드를 사용해야한다.
         System.out.println(str1.equals(str2));
 
     }
