@@ -105,6 +105,49 @@ public class F_if_switch {
 
     }
 
+    // A학점 90점 이상, B학점 80점 이상, C학점 70점 이상, 그외 F학점
+    // 점수에 맞는 기능을 만들어주세요.
+    public static char getGrade(int score) {
+        // 요구사항
+        // if문 사용
+        // 점수를 학점으로 치환해준다.
+        char grade = 'F';
+
+        if ( score >= 90 ) {
+            grade = 'A';
+        } else if ( grade >= 80 ) {
+            grade = 'B';
+        } else if ( grade >= 70 ) {
+            grade = 'C';
+        }
+
+        return grade;
+    }
+
+    public static void practice1() {
+        // 요구사항
+        // 점수는 사용자한테 받는다
+        // switch ~ case문 사용
+        Scanner sc = new Scanner(System.in);
+        System.out.println("점수를 입력해주세요.");
+        int score = sc.nextInt();
+
+        switch ( getGrade(score) ) {
+            case 'A':
+                System.out.println("A학점입니다.");
+                break;
+            case 'B':
+                System.out.println("B학점입니다.");
+                break;
+            case 'C':
+                System.out.println("C학점입니다.");
+                break;
+            default:
+                System.out.println("F학점입니다.");
+        }
+    }
+
+
     static void main(String[] args) {
         exam2();
     }
