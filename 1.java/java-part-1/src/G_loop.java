@@ -16,7 +16,14 @@ public class G_loop {
         }
     }
 
+    public static void exam2() {
+        // 구구단 : 2단 -> 2 * 1 = 2
+        for ( int i = 1; i <= 9; i++ ) {
+            System.out.printf("2 * %d = %d\n", i, 2*i);
+        }
+    }
+
     static void main(String[] args) {
-        exam1();
+        exam2();
     }
 }
