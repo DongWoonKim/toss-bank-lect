@@ -115,9 +115,9 @@ public class F_if_switch {
 
         if ( score >= 90 ) {
             grade = 'A';
-        } else if ( grade >= 80 ) {
+        } else if ( score >= 80 ) {
             grade = 'B';
-        } else if ( grade >= 70 ) {
+        } else if ( score >= 70 ) {
             grade = 'C';
         }
 
