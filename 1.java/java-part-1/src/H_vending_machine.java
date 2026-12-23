@@ -23,6 +23,13 @@ public class H_vending_machine {
         return sc.nextInt();
     }
 
+    public static int getMoney() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("돈을 넣으세요.");
+
+        return sc.nextInt();
+    }
+
     static void main(String[] args) {
 
         int totalMoney = 0;
@@ -43,6 +50,7 @@ public class H_vending_machine {
                 case 4:
                     break;
                 case 5:
+                    totalMoney += getMoney();
                     break;
                 case 6:
                     System.out.println("\n잔돈 " + totalMoney + "원이 반환되었습니다.");
