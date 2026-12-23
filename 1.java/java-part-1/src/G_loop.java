@@ -95,7 +95,25 @@ public class G_loop {
 
     }
 
+    public static void exam7() {
+
+        int i = 0;
+        /*
+        for ( ; i < 3; i++) {
+            System.out.println(i);
+        }
+         */
+        for ( ; i < 3;) {
+            System.out.println(i++);
+        }
+
+    }
+
+    public static void exam8() {
+        
+    }
+
     static void main(String[] args) {
-        exam4();
+        exam7();
     }
 }
