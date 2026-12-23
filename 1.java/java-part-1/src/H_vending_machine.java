@@ -30,6 +30,14 @@ public class H_vending_machine {
         return sc.nextInt();
     }
 
+    public static int calcMoney( int totalMoney, int price ) {
+        return totalMoney - price;
+    }
+
+    public static void calcMoneyException() {
+        System.out.println("잔돈이 부족합니다. 돈을 넣어주세요.");
+    }
+
     static void main(String[] args) {
 
         int totalMoney = 0;
@@ -39,15 +47,44 @@ public class H_vending_machine {
             printMenu( totalMoney );
             // 메뉴번호를 사용자로부터 받아주세요.
             int choice = getChoice();
+            int result = -1;
 
             switch (choice) {
                 case 1:
+                    result = calcMoney(totalMoney, COKE);
+                    if ( result < 0 ) {
+                        calcMoneyException();
+                    } else {
+                        totalMoney = result;
+                        System.out.println("콜라가 나왔습니다.");
+                    }
                     break;
                 case 2:
+                    result = calcMoney(totalMoney, CIDER);
+                    if ( result < 0 ) {
+                        calcMoneyException();
+                    } else {
+                        totalMoney = result;
+                        System.out.println("사이다가 나왔습니다.");
+                    }
                     break;
                 case 3:
+                    result = calcMoney(totalMoney, FANTA);
+                    if ( result < 0 ) {
+                        calcMoneyException();
+                    } else {
+                        totalMoney = result;
+                        System.out.println("환타가 나왔습니다.");
+                    }
                     break;
                 case 4:
+                    result = calcMoney(totalMoney, WATER);
+                    if ( result < 0 ) {
+                        calcMoneyException();
+                    } else {
+                        totalMoney = result;
+                        System.out.println("물이 나왔습니다.");
+                    }
                     break;
                 case 5:
                     totalMoney += getMoney();
