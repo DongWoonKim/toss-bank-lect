@@ -46,7 +46,41 @@ public class G_loop {
 
     }
 
+    // continue : 1 ~ 100까지 짝수만 출력
+    public static void exam4() {
+
+        for ( int i = 1; i <= 100; i++ ) {
+
+            if ( i % 2 != 0 ) continue;
+
+            System.out.println(i);
+        }
+
+    }
+
+    // 홀수만출력
+    public static void practice2() {
+        for ( int i = 1; i <= 100; i++ ) {
+            if ( i % 2 == 0 ) continue;
+            System.out.println(i);
+        }
+    }
+
+    // break : 1~100까지 올라가는데, 30에서 멈춘다.
+    public static void exam5() {
+        for ( int i = 1; i <= 100; i++ ) {
+
+            if ( i == 30 ) {
+                break;
+            }
+
+            System.out.println(i);
+        }
+
+        System.out.println("탈출한다.");
+    }
+
     static void main(String[] args) {
-        practice1();
+        exam4();
     }
 }
