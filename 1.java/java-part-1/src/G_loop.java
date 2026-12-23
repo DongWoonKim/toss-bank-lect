@@ -129,7 +129,27 @@ public class G_loop {
 
     }
 
+    public static void exam10() {
+
+        for ( int i = 9; i >= 0; i-- ) {
+            System.out.println(i);
+        }
+
+    }
+
+    // 구구단 9단부터 2단까지 출력해주세요
+    public static void practice3() {
+
+        for ( int dan = 9; dan > 1; dan-- ) {
+            System.out.println("dan = " + dan);
+            for ( int i = 9; i > 0; i-- ) {
+                System.out.println(dan + " * " + i + " = " + (dan * i));
+            }
+        }
+
+    }
+
     static void main(String[] args) {
-        exam7();
+        exam10();
     }
 }
