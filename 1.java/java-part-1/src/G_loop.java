@@ -35,10 +35,18 @@ public class G_loop {
 
     // 구구단 : 2단 ~ 9단까지를 출력
     public static void practice1() {
-        
+
+        System.out.println("=== 구구단 출력 ===");
+        for ( int dan = 2; dan < 10; dan++ ) {
+            System.out.println("=== " + dan + "단 ===");
+            for ( int k = 1; k < 10; k++ ) {
+                System.out.println( dan + " * " + k + " = " + (dan * k) );
+            }
+        }
+
     }
 
     static void main(String[] args) {
-        exam3();
+        practice1();
     }
 }
