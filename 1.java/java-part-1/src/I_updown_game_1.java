@@ -39,6 +39,11 @@ public class I_updown_game_1 {
             count++;
             if ( guess == answer ) {
                 System.out.println("정답입니다!" + count + "번 만에 맞혔습니다.");
+                return;
+            } else if (guess < answer) {
+                System.out.println("UP! 더 큰 수 입니다.");
+            } else {
+                System.out.println("DOWN! 더 작은 수 입니다.");
             }
 
         }
