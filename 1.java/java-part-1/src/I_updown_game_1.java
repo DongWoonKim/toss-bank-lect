@@ -17,5 +17,31 @@ public class I_updown_game_1 {
 
         System.out.println("숫자를 맞혀보세요(1~100)");
 
+        while (true) {
+            System.out.println("입력 > ");
+
+            // (선택) 숫자가 아닌 입력 막기
+            if ( !sc.hasNextInt() ) {
+                System.out.println("숫자만 입력해 주세요.");
+                // 잘 못된 입력이 버퍼에 그대로 남아있기 때문에 next()로 꺼내서 버린다.
+                sc.next();
+                continue;
+            }
+
+            int guess = sc.nextInt();
+
+            // (선택) 범위 확인
+            if ( guess < 1 || guess > 100 ) {
+                System.out.println("1~100 사이로 입력해주세요.");
+                continue;
+            }
+
+            count++;
+            if ( guess == answer ) {
+                System.out.println("정답입니다!" + count + "번 만에 맞혔습니다.");
+            }
+
+        }
+
     }
 }
