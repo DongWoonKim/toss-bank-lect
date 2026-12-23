@@ -26,10 +26,32 @@ public class H_vending_machine {
     static void main(String[] args) {
 
         int totalMoney = 0;
-        printMenu( totalMoney );
-        // 메뉴번호를 사용자로부터 받아주세요.
-        int choice = getChoice();
-        System.out.println(choice);
+
+        // 6번 누르면 종료.
+        while (true) {
+            printMenu( totalMoney );
+            // 메뉴번호를 사용자로부터 받아주세요.
+            int choice = getChoice();
+
+            switch (choice) {
+                case 1:
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    break;
+                case 6:
+                    System.out.println("\n잔돈 " + totalMoney + "원이 반환되었습니다.");
+                    return;
+                default:
+                    System.out.println("잘 못 입력하셨습니다. 다시 입력해주세요.");
+            }
+
+        }
 
 
     }
