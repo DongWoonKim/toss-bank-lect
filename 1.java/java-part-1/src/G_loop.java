@@ -191,7 +191,29 @@ public class G_loop {
 
     }
 
+    public static void exam12() {
+        int i = 3;
+        while ( true ) {
+             if ( i == 0 ) break;
+            System.out.println(i--);
+        }
+    }
+
+    public static void exam13() {
+
+        int i = 10;
+        while ( --i > 0 ) {
+            System.out.println(i);
+        }
+        System.out.println("====");
+        i = 10;
+        while ( i-- > 0 ) {
+            System.out.println(i);
+        }
+
+    }
+
     static void main(String[] args) {
-        exam10();
+        exam13();
     }
 }
