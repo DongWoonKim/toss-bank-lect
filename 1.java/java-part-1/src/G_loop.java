@@ -110,7 +110,23 @@ public class G_loop {
     }
 
     public static void exam8() {
-        
+
+        int i = 0;
+        for(;;) {
+            if ( i > 10 ) break;
+            System.out.println(++i);
+        }
+
+    }
+
+    // 무한루프
+    public static void exam9() {
+
+        int i = 0;
+        for (;true;) {
+            System.out.println(i++);
+        }
+
     }
 
     static void main(String[] args) {
