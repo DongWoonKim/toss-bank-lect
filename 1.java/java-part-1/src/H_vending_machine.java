@@ -1,0 +1,26 @@
+public class H_vending_machine {
+
+    //[요구사항]
+    // 돈 넣기
+    // 메뉴 선택 시 -> 음료가 나온다, 돈이 차감된다.
+    // 종료시 잔돈이 반환된다.
+    static final int COKE = 500, CIDER = 500, FANTA = 300, WATER = 200;
+
+    public static void printMenu(int totalMoney) {
+        System.out.println("============ 자판기 ============");
+        System.out.println("[1]콜라 : 500 [2]사이다 : 500 [3]환타 : 300 [4]물 : 200");
+        System.out.println("[5]돈 넣기 [6]종료");
+        System.out.println("현재 금액 : " + totalMoney + "원");
+        System.out.println("===============================");
+    }
+
+
+
+    static void main(String[] args) {
+
+        int totalMoney = 0;
+        printMenu( totalMoney );
+
+
+    }
+}
