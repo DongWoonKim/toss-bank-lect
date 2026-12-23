@@ -149,6 +149,48 @@ public class G_loop {
 
     }
 
+    /*
+        * while문
+        // 초기값
+        while ( 조건식 ) {
+            // 조건식의 연산결과가 참(true)인 동안, 반복될 문장을 적는다.
+            // 증감식
+        }
+     */
+    public static void exam11() {
+        int cnt = 0;
+        while ( cnt <= 10 ) {
+            System.out.println("cnt = " + cnt);
+            cnt++;
+        }
+    }
+
+    public static void practice4() {
+        System.out.println("구구단 2단 출력");
+        int i = 1;
+        while ( i < 10 ) {
+            System.out.println("2 * " + i + " = " + (2 * i));
+            i++;
+        }
+
+    }
+
+    // while중첩 : 구구단 전체 출력
+    public static void practice5() {
+
+        int dan = 2;
+        while ( dan < 10 ) {
+            System.out.println("[" + dan + "]");
+            int i = 1;
+            while ( i < 10 ) {
+                System.out.println(dan + " * " + i + " = " + (dan * i));
+                i++;
+            }
+            dan++;
+        }
+
+    }
+
     static void main(String[] args) {
         exam10();
     }
