@@ -7,6 +7,14 @@
 <details open>
 <summary><b>12.23</b></summary>
 
+1. 복습-loop, H(자판기), I(숫자updown)
+2. [운영체제 시작하기](https://github.com/DongWoonKim/toss-bank-lect/blob/master/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C/2.%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%20%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0.md)
+3. (선택) 회원관리 프로그램 or 알고리즘 or 이전내용 복습
+
+</details>
+<details>
+<summary><b>12.22</b></summary>
+
 1. 복습-jdk, java-part-1(A~G) 
 2. [과제-숫자updown](https://github.com/DongWoonKim/toss-bank-lect/blob/master/00.%EA%B3%BC%EC%A0%9C/01.%EC%88%AB%EC%9E%90updown.md)
 3. [운영체제-컴퓨터구조의 큰그림](https://github.com/DongWoonKim/toss-bank-lect/blob/master/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C/1.%EC%BB%B4%ED%93%A8%ED%84%B0%20%EA%B5%AC%EC%A1%B0%EC%9D%98%20%ED%81%B0%EA%B7%B8%EB%A6%BC.md)

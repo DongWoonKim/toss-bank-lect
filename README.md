@@ -19,12 +19,18 @@
 <details open>
 <summary><b>12.23</b></summary>
 
+1. [java-part-1(G~I)](https://github.com/DongWoonKim/toss-bank-lect/tree/master/1.java/java-part-1/src)
+
+</details>
+<details>
+<summary><b>12.22</b></summary>
+
 1. [jdk](https://github.com/DongWoonKim/toss-bank-lect/blob/master/1.java/0.jdk.html)
 2. [java-part-1(A~G)](https://github.com/DongWoonKim/toss-bank-lect/tree/master/1.java/java-part-1/src)
 
 </details>
 <details>
-<summary><b>12.22</b></summary>
+<summary><b>12.21</b></summary>
 
 1. [Git, GitHub](./0.git/git-github.html)
 
