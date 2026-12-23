@@ -80,6 +80,21 @@ public class G_loop {
         System.out.println("탈출한다.");
     }
 
+    // 삼중루프
+    public static void exam6() {
+
+        for ( int i = 0; i < 3; i++ ) {
+            System.out.println("첫 번째 루프 : " + i);
+            for ( int j = 0; j < 3; j++ ) {
+                System.out.println("두 번째 루프 : " + j);
+                for ( int k = 0; k < 3; k++ ) {
+                    System.out.println("두 번째 루프 : " + k);
+                }
+            }
+        }
+
+    }
+
     static void main(String[] args) {
         exam4();
     }
