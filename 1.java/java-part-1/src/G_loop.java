@@ -248,12 +248,34 @@ public class G_loop {
     // 0 을 입력하면 종료
     public static void practice7() {
 
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            System.out.println("원하는 구구단의 단을 입력하세요.(종료 : 0)");
+            int dan = sc.nextInt();
+
+            // 0을 누르면 탈출
+            if ( dan == 0 ) break;
+
+            for ( int i = 1; i < 10; i++ ) {
+                System.out.println( dan + " * " + i + " = " + (dan * i) );
+            }
+
+        }
+
     }
 
     // 짝수인 경우만 출력
     // 1~10까지(while문 사용)
     public static void practice8() {
-
+        int i = 1;
+        while ( i <= 10 ) {
+            if ( i % 2 == 0 ) {
+                System.out.println(i);
+            }
+            i++;
+        }
     }
 
     static void main(String[] args) {
