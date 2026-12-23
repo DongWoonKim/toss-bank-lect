@@ -278,7 +278,26 @@ public class G_loop {
         }
     }
 
+    // * do-while : 최소한 한번은 수행될 것을 보장한다.
+    /*
+            do {
+                // 조건식의 연산결과가 참일 때 수행될 문장들을 적는다.
+            } while (조건식)
+     */
+    public static void exam14() {
+
+        int i = 0;
+        while ( i != 0 ) {
+            System.out.println("while문입니다.");
+        }
+
+        do {
+            System.out.println("do-while문입니다.");
+        } while (i != 0);
+
+    }
+
     static void main(String[] args) {
-        exam13();
+        exam14();
     }
 }
