@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class H_vending_machine {
 
     //[요구사항]
@@ -14,12 +16,20 @@ public class H_vending_machine {
         System.out.println("===============================");
     }
 
+    public static int getChoice() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("원하는 메뉴를 선택하세요.");
 
+        return sc.nextInt();
+    }
 
     static void main(String[] args) {
 
         int totalMoney = 0;
         printMenu( totalMoney );
+        // 메뉴번호를 사용자로부터 받아주세요.
+        int choice = getChoice();
+        System.out.println(choice);
 
 
     }
