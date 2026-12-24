@@ -65,6 +65,24 @@ public class J_array_2 {
     }
 
     // 3차원 배열
+    public static void exam5() {
+        int[][][] scores = new int[2][2][2];
+        int[][][] scores2 = new int[2][2][];
+    }
+
+    // 5 * 5 판을 만들고, '0'으로 채워주세요.
+    public static char[][] makeBoard() {
+
+        char[][] board = new char[5][5];
+
+        for ( int row = 0; row < board.length; row++ ) {
+            for ( int col = 0; col < board[row].length; col++ ) {
+                board[row][col] = 'O';
+            }
+        }
+
+        return board;
+    }
 
 
     static void main(String[] args) {
