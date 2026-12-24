@@ -193,6 +193,7 @@ public class J_array_2 {
         // Random rand = new Random();
         // rand.nextInt() => 0~4까지의 숫자가 랜덤 => 랜덤의 행, 열의 갑을 얻는다.
         // 스왑(swap) 사용
+        
 
         // 3. 출력
         for ( int i = 0; i < board.length; i++ ) {
