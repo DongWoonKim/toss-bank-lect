@@ -117,6 +117,14 @@ public class J_array {
 
     }
 
+    // 스왑(swap) : 두 저장공간의 값을 서로 바꾸기
+    // a = b; b = a; 처럼 바로 바꾸면 a의 원래 값이 사라진다.
+    // -> 임시 변수(temp)에 잠깐 맡겨 두고 바꾼다.
+    public static void exam8() {
+
+           
+
+    }
 
     static void main(String[] args) {
         exam7();
