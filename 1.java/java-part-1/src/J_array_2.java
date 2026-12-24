@@ -171,6 +171,31 @@ public class J_array_2 {
 
         printBoard(board);
     }
+    //=====
+    // * 셔플 : 판의 숫자를 랜덤하게 섞기
+
+    public static void exam12() {
+        int[][] board = new int[5][5];
+
+        // 1. 1~25를 순서대로 채운다.
+        // 1 2 3 4 5
+        // ...
+        // 21 22 23 24 25
+
+        // 2. 섞기 : 지금 칸 [i][j] <-> 랜덤하게 [r][c]
+        // Random rand = new Random();
+        // rand.nextInt(board.length) => 0~4까지의 숫자가 랜덤
+        // 스왑(swap) 사용
+
+        // 3. 출력
+        for ( int i = 0; i < board.length; i++ ) {
+            for ( int j = 0; j < board[i].length; j++ ) {
+                System.out.printf("%3d", board[i][j]);
+            }
+            System.out.println();
+        }
+
+    }
 
     static void main(String[] args) {
         exam11();
