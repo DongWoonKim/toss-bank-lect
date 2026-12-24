@@ -122,11 +122,26 @@ public class J_array {
     // -> 임시 변수(temp)에 잠깐 맡겨 두고 바꾼다.
     public static void exam8() {
 
-           
+        int a = 10;
+        int b = 20;
+
+        int temp = a;
+        a = b;
+        b = temp;
+        System.out.println(a + " : " + b);
+
+        int[] nums = { 1, 2, 3, 4, 5 };
+        // 0 <-> 4 값을 바꿔주세요.
+        temp = nums[0];
+        nums[0] = nums[4];
+        nums[4] = temp;
+        for (int i = 0; i < nums.length; i++) {
+            System.out.println("[idx-"+i + "] : " + nums[i]);
+        }
 
     }
 
     static void main(String[] args) {
-        exam7();
+        exam8();
     }
 }
