@@ -4,6 +4,8 @@
 // 2차원 배열
 // 타입[][] 변수이름
 
+import java.util.Random;
+
 public class J_array_2 {
 
     public static void exam1() {
@@ -193,7 +195,18 @@ public class J_array_2 {
         // Random rand = new Random();
         // rand.nextInt() => 0~4까지의 숫자가 랜덤 => 랜덤의 행, 열의 갑을 얻는다.
         // 스왑(swap) 사용
-        
+        Random rand = new Random();
+        for ( int i = 0; i < board.length; i++ ) {
+            for ( int j = 0; j < board[i].length; j++ ) {
+
+                int r = rand.nextInt(board.length);
+                int c = rand.nextInt(board[i].length);
+
+                int temp = board[i][j];
+                board[i][j] = board[r][c];
+                board[r][c] = temp;
+            }
+        }
 
         // 3. 출력
         for ( int i = 0; i < board.length; i++ ) {
@@ -206,6 +219,6 @@ public class J_array_2 {
     }
 
     static void main(String[] args) {
-        exam11();
+        exam12();
     }
 }
