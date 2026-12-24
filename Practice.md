@@ -5,6 +5,15 @@
 <blockquote>
 
 <details open>
+<summary><b>12.24</b></summary>
+
+1. 복습-J(1차원 배열), J2(다차원 배열)
+2. [운영체제 프로세스와 스레드](https://github.com/DongWoonKim/toss-bank-lect/blob/master/%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C/3.%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%EC%99%80%20%EC%8A%A4%EB%A0%88%EB%93%9C.md)
+3. (계산기_메뉴 -> ATM_은행) -> 회원관리 프로그램 -> 빙고_게임
+
+</details>
+
+<details>
 <summary><b>12.23</b></summary>
 
 1. 복습-loop, H(자판기), I(숫자updown)
