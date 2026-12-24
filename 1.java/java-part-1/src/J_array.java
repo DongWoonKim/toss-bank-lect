@@ -57,7 +57,39 @@ public class J_array {
 
     }
 
+    public static void exam4() {
+
+        char[] chars = { 'a', 'b', 'c', 'd' };
+
+        int len = chars.length - 1;
+
+        for ( int i = len; i >= 0; i-- ) {
+            System.out.println(i + " : " + chars[i]);
+        }
+
+    }
+
+    public static void exam5() {
+
+        char[] chars = { 'a', 'b', 'c', 'd' };
+
+        for ( char c : chars ) {
+            System.out.println(c);
+        }
+    }
+
+    public static void exam6() {
+
+        String[] words = { "apple", "banana", "orange" };
+
+        for ( String w : words ) {
+            System.out.println(w);
+        }
+
+    }
+
+
     static void main(String[] args) {
-        exam3();
+        exam5();
     }
 }
