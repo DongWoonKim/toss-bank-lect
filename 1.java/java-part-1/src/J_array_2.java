@@ -131,6 +131,17 @@ public class J_array_2 {
         printBoard(board);
     }
 
+    // * 대각선 (좌상 -> 우하) \
+    // 대각선을 'X'자로 표기해주세요.
+    public static void exam9() {
+
+    }
+
+    // * 반대 대각선 (좌하 -> 우상)  /
+    public static void exam10() {
+
+    }
+
     static void main(String[] args) {
         exam8();
     }
