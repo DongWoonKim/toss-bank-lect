@@ -117,9 +117,21 @@ public class J_array_2 {
         printBoard(board);
     }
 
+    // * 세로줄
+    // 2번 열을 'X'로 바꿔주세요.
+    public static void exam8() {
 
+        char[][] board = makeBoard();
+
+        int col = 2;
+        for ( int row = 0; row < board.length; row++ ) {
+            board[row][col] = 'X';
+        }
+
+        printBoard(board);
+    }
 
     static void main(String[] args) {
-        exam7();
+        exam8();
     }
 }
