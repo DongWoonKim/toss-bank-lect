@@ -139,6 +139,23 @@ public class J_array {
             System.out.println("[idx-"+i + "] : " + nums[i]);
         }
 
+        // 스왑으로 배열 뒤집기 : 양 끝에서부터 가운데까지 짝지어 바꾼다(swap)
+        // [0] <-> [4], [1] <-> [3],..[2] 가운데라 그대로
+        int[] arr = {1, 2, 3, 4, 5};
+
+        // 로직을 구현해주세요.
+        // 반복문을 사용할 것.
+        for ( int i = 0; i < arr.length / 2; i++ ) {
+            temp = arr[i];
+            arr[i] = arr[(arr.length - 1) - i];
+            arr[(arr.length - 1) - i] = temp;
+        }
+        
+        // 출력
+        for ( int i = 0; i < arr.length; i++ ) {
+            System.out.println(arr[i]);
+        }
+
     }
 
     static void main(String[] args) {
