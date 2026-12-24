@@ -103,8 +103,23 @@ public class J_array_2 {
 
     }
 
+    // * 가로줄을 'X'
+    // 2행의 가로줄을 모두 'X'가 나오도록 해주세요
+    public static void exam7() {
+
+        char[][] board = makeBoard();
+
+        int row = 2;
+        for ( int col = 0; col < board[row].length; col++ ) {
+            board[row][col] = 'X';
+        }
+
+        printBoard(board);
+    }
+
+
 
     static void main(String[] args) {
-        exam6();
+        exam7();
     }
 }
