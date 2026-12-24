@@ -18,9 +18,46 @@ public class J_array {
         // int eng, int math, int sci
         int[] scores = new int[3];
 
+        scores[0] = 10;
+        scores[1] = 20;
+        scores[2] = 30;
+
+        // 출력
+        System.out.println(scores); // 주소
+        System.out.println(scores[0]);
+        System.out.println(scores[1]);
+        System.out.println(scores[2]);
+
+    }
+
+    public static void exam2() {
+
+        int[] scores = {10, 20, 30};
+        System.out.println("length : " + scores.length);
+
+        // for문을 사용하여 출력해주세요.
+        for ( int idx = 0; idx < scores.length; idx++ ) {
+            System.out.println(scores[idx]);
+        }
+
+    }
+
+    public static void exam3() {
+
+        int[] scores = new int[3];
+
+        // for문을 활용하여 초기화해주세요.
+        for ( int idx = 1; idx <= scores.length; idx++ ) {
+            scores[idx - 1] = idx * 10;
+        }
+
+        for (int score : scores) {
+            System.out.println(score);
+        }
+
     }
 
     static void main(String[] args) {
-
+        exam3();
     }
 }
