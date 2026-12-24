@@ -88,8 +88,37 @@ public class J_array {
 
     }
 
+    // Call by Value, Call by Reference
+    public static void exam7() {
+
+        int[] scores = {10, 20, 30};
+        int num = 20;
+
+        for ( int i = 0; i <= scores.length - 1; i++ ) {
+            System.out.println(scores[i]);
+        }
+
+        System.out.println("======");
+        exam7_sub(scores, num);
+        for ( int i = 0; i <= scores.length - 1; i++ ) {
+            System.out.println(scores[i]);
+        }
+        System.out.println("======");
+        System.out.println(num);
+
+    }
+
+    // Call by Value : int num => 기본형 90
+    // Call by Reference : int[] => new => 참조형(주소를 담고 있다)
+    public static void exam7_sub(int[] scores, int num) {
+
+        scores[1] = 90;
+        num = 90;
+
+    }
+
 
     static void main(String[] args) {
-        exam5();
+        exam7();
     }
 }
