@@ -181,10 +181,17 @@ public class J_array_2 {
         // 1 2 3 4 5
         // ...
         // 21 22 23 24 25
+        int num = 1;
+        for ( int i = 0; i < board.length; i++ ) {
+            for ( int j = 0; j < board[i].length; j++ ) {
+                board[i][j] = num;
+                num++;
+            }
+        }
 
         // 2. 섞기 : 지금 칸 [i][j] <-> 랜덤하게 [r][c]
         // Random rand = new Random();
-        // rand.nextInt(board.length) => 0~4까지의 숫자가 랜덤
+        // rand.nextInt() => 0~4까지의 숫자가 랜덤 => 랜덤의 행, 열의 갑을 얻는다.
         // 스왑(swap) 사용
 
         // 3. 출력
