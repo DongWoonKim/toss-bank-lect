@@ -133,16 +133,46 @@ public class J_array_2 {
 
     // * 대각선 (좌상 -> 우하) \
     // 대각선을 'X'자로 표기해주세요.
+    // [0][0], [1][1], [2][2],..[4][4] -> [i][i]
     public static void exam9() {
+
+        char[][] board = makeBoard();
+
+        for ( int i = 0; i < board.length; i++ ) {
+            board[i][i] = 'X';
+        }
+
+        printBoard(board);
 
     }
 
     // * 반대 대각선 (좌하 -> 우상)  /
+    //[0][4], [1][3], [2][2], ... -> [i][(길이 - 1) - i]
     public static void exam10() {
 
+        char[][] board = makeBoard();
+
+        for ( int i = 0; i < board.length; i++ ) {
+            board[i][(board.length - 1) - i] = 'X';
+        }
+
+        printBoard(board);
+    }
+
+    // * X자 : 대각선 두 개를 한 반복문에서 같이 표시
+    public static void exam11() {
+
+        char[][] board = makeBoard();
+
+        for ( int i = 0; i < board.length; i++ ) {
+            board[i][i] = 'X';
+            board[i][(board.length - 1) - i] = 'X';
+        }
+
+        printBoard(board);
     }
 
     static void main(String[] args) {
-        exam8();
+        exam11();
     }
 }
