@@ -115,7 +115,7 @@ public class K_member_management {
         Scanner sc = new Scanner(System.in);
         System.out.println("[수정] 이메일을 입력해주세요.");
         String email = sc.nextLine();
-        // 이메일 조회
+        // 이메일 조회 -> 복습 : checkEmail로 통합시켜보기 -> getEmail -> getInfo 이름 or 이메일
         int idx = -1;
         for ( int i = 0 ; i < members.length; i++ ) {
             if ( email.equals(members[i][1]) ) {
@@ -124,7 +124,23 @@ public class K_member_management {
             }
         }
 
+        if ( idx == -1 ) {
+            System.out.println("찾으시는 회원이 없습니다.");
+            return;
+        }
+
         // 해당 정보를 찾았으면 그행의 값을 수정한다. -> 사용자한테 수정할 정보들을 받는다.
+        System.out.println("변경할 이름을 입력하세요.");
+        String newName = sc.nextLine();
+        System.out.println("변경할 이메일을 입력하세요.");
+        String newEmail = sc.nextLine();
+        System.out.println("변경할 연락처를 입력하세요.");
+        String newPhone = sc.nextLine();
+
+        // 수정
+        members[idx][0] = newName;
+        members[idx][1] = newEmail;
+        members[idx][2] = newPhone;
 
         System.out.println("수정이 완료되었습니다.");
     }
