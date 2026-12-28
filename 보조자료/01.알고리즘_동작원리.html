@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알고리즘 동작 원리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--line:#ccc;--soft:#f4f4f4;--mute:#666;--accent:#0064ff;--warn:#d9480f;--ok:#0a7d32;--key:#7b2ff7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Red Hat Display","Noto Sans KR",sans-serif;line-height:1.5}
+header{padding:28px 40px 0}
+h1{font-size:32px;font-weight:800;letter-spacing:-.5px}
+header p{color:var(--mute);margin-top:4px}
+nav{display:flex;gap:6px;padding:20px 40px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{font:inherit;font-weight:700;font-size:16px;background:none;border:1px solid transparent;border-bottom:none;padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;color:var(--mute)}
+nav button.on{color:var(--ink);border-color:var(--line);background:var(--bg);margin-bottom:-1px}
+main{padding:28px 40px 60px}
+.panel{display:none}
+.panel.on{display:block}
+.lead{font-size:18px;margin-bottom:6px}
+.lead b{color:var(--accent)}
+.sub{color:var(--mute);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+.stage{border:1px solid var(--line);border-radius:14px;padding:24px;min-height:360px;display:flex;flex-direction:column;gap:18px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:230px;position:relative}
+.bar{width:64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.bar .b{width:100%;background:var(--soft);border:2px solid var(--line);border-radius:8px 8px 4px 4px;display:flex;align-items:flex-start;justify-content:center;font-family:"Red Hat Mono",monospace;font-weight:600;font-size:20px;padding-top:6px;transition:height .25s,background .2s,border-color .2s}
+.bar .i{font-family:"Red Hat Mono",monospace;font-size:13px;color:var(--mute)}
+.bar .tag{height:20px;font-size:12px;font-weight:700}
+.b.cmp{background:#e5efff;border-color:var(--accent)}
+.b.swp{background:#ffe8dc;border-color:var(--warn)}
+.b.done{background:var(--ink);border-color:var(--ink);color:#fff}
+.b.min{background:#e5efff;border-color:var(--accent);border-width:3px;border-style:dashed}
+.b.key{background:#efe6ff;border-color:var(--key)}
+.b.off{opacity:.25}
+.b.hit{background:var(--ok);border-color:var(--ok);color:#fff}
+.keybox{display:flex;justify-content:center;align-items:center;gap:10px;height:44px;color:var(--key);font-weight:700}
+.keybox span{font-family:"Red Hat Mono",monospace;border:2px solid var(--key);background:#efe6ff;border-radius:8px;padding:4px 14px;font-size:20px}
+.msg{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:17px;min-height:56px}
+.msg b{color:var(--accent)}
+.stats{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.stats b{font-family:"Red Hat Mono",monospace;color:var(--ink);font-size:18px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctrl button,.ops button{font:inherit;font-weight:700;font-size:15px;border:1px solid var(--ink);background:var(--bg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.ctrl button.pri,.ops button.pri{background:var(--ink);color:#fff}
+.ctrl button:disabled,.ops button:disabled{opacity:.3;cursor:default}
+.ctrl label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;margin-left:8px}
+.ctrl input[type=text],.ops input{font:inherit;font-family:"Red Hat Mono",monospace;border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:220px}
+.ops input{width:90px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid;vertical-align:-2px;margin-right:4px}
+pre{font-family:"Red Hat Mono",monospace;font-size:14px;border:1px solid var(--line);border-radius:14px;padding:16px 0;overflow:auto;line-height:1.65}
+pre div{padding:0 18px;white-space:pre;min-height:1.65em}
+pre div.hl{background:#e5efff;box-shadow:inset 4px 0 0 var(--accent)}
+.side h3{font-size:16px;margin:0 0 8px}
+.side ul{padding-left:18px;color:var(--ink);font-size:15px;margin-bottom:18px}
+.side li{margin-bottom:4px}
+.ptr{display:flex;justify-content:center;gap:12px}
+.ptr div{width:64px;text-align:center;font-size:12px;font-weight:800;font-family:"Red Hat Mono",monospace;min-height:18px;line-height:1.3}
+.ptr .lo{color:var(--accent)}.ptr .mi{color:var(--warn)}.ptr .hi{color:var(--key)}
+/* stack */
+.stackwrap{display:flex;justify-content:center;gap:40px;align-items:flex-end}
+.stack{display:flex;flex-direction:column-reverse;gap:6px;width:150px;border:3px solid var(--ink);border-top:none;border-radius:0 0 12px 12px;padding:8px}
+.cell{height:46px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"Red Hat Mono",monospace;font-weight:600;font-size:20px;position:relative;transition:background .2s}
+.cell.full{border-style:solid;border-color:var(--ink);background:var(--soft)}
+.cell.new{background:#e5efff;border-color:var(--accent)}
+.cell.out{background:#ffe8dc;border-color:var(--warn)}
+.cell .idx{position:absolute;left:-44px;font-size:12px;color:var(--mute)}
+.cell .mark{position:absolute;right:-74px;font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap}
+.log{font-family:"Red Hat Mono",monospace;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:150px;overflow:auto;color:var(--mute)}
+.log div:last-child{color:var(--ink);font-weight:600}
+.ops{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* queue */
+.qrow{display:flex;justify-content:center;gap:8px}
+.qrow .cell{width:70px}
+.qrow .cell .idx{left:auto;top:-20px}
+.qmarks{display:flex;justify-content:center;gap:8px}
+.qmarks div{width:70px;text-align:center;font-size:12px;font-weight:800;line-height:1.3;min-height:32px}
+.ring{position:relative;width:300px;height:300px;margin:0 auto}
+.ring .cell{position:absolute;width:70px;height:56px}
+.ring .cell .idx{left:auto;top:-18px}
+.ring .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0}
+.seg button.on{background:var(--ink);color:#fff}
+.rawrow{display:flex;justify-content:center;gap:6px;font-family:"Red Hat Mono",monospace;font-size:14px;color:var(--mute);align-items:center}
+.rawrow span{border:1px solid var(--line);border-radius:6px;padding:2px 10px;color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>알고리즘 동작 원리</h1>
+  <p>단계별로 넘기며 배열이 어떻게 바뀌는지 확인하세요. 오른쪽 코드에서 지금 실행 중인 줄이 표시됩니다.</p>
+</header>
+<nav id="tabs"></nav>
+<main id="panels"></main>
+
+<script>
+/* ================= 공통 ================= */
+const ALGOS = [
+  {id:'sel', name:'선택 정렬'},
+  {id:'bub', name:'버블 정렬'},
+  {id:'ins', name:'삽입 정렬'},
+  {id:'bin', name:'이진 탐색'},
+  {id:'stk', name:'스택'},
+  {id:'que', name:'큐'},
+];
+const $ = (s, el=document) => el.querySelector(s);
+const fmt = a => '[' + a.join(', ') + ']';
+
+function codeHTML(lines){ return lines.map((l,i)=>`<div data-l="${i}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`).join(''); }
+function hlCode(pre, line){
+  pre.querySelectorAll('div').forEach(d=>d.classList.toggle('hl', +d.dataset.l===line));
+}
+function parseArr(s){
+  const a = s.split(/[,\s]+/).filter(x=>x!=='').map(Number);
+  if(a.length<2 || a.length>10 || a.some(x=>!Number.isInteger(x) || x<0 || x>99)) return null;
+  return a;
+}
+
+/* ===== 막대 그리기 ===== */
+function drawBars(box, f, maxV){
+  box.innerHTML = '';
+  f.arr.forEach((v,i)=>{
+    const cls = (f.cls && f.cls[i]) || '';
+    const tag = (f.tags && f.tags[i]) || '';
+    const h = maxV ? 30 + v/maxV * 150 : 60;   // 이진 탐색은 같은 높이의 칸으로
+    const d = document.createElement('div');
+    d.className = 'bar';
+    d.innerHTML = `<div class="tag" style="color:${tagColor(cls)}">${tag}</div><div class="b ${cls}" style="height:${h}px">${v}</div><div class="i">[${i}]</div>`;
+    box.appendChild(d);
+  });
+}
+function tagColor(c){ return c.includes('swp')?'var(--warn)':c.includes('key')?'var(--key)':c.includes('hit')?'var(--ok)':'var(--accent)'; }
+
+/* ===== 단계 재생기 (정렬 · 탐색 공통) ===== */
+function makePlayer(root, buildFrames, render){
+  let frames=[], k=0, timer=null;
+  const prev=$('.prev',root), next=$('.next',root), play=$('.play',root), first=$('.first',root), speed=$('.speed',root);
+  function show(){
+    render(frames[k], k, frames.length);
+    prev.disabled = first.disabled = k===0;
+    next.disabled = k===frames.length-1;
+    if(k===frames.length-1) stop();
+  }
+  function stop(){ clearInterval(timer); timer=null; play.textContent='▶ 재생'; }
+  function start(){
+    if(k===frames.length-1) k=0;
+    play.textContent='❚❚ 정지';
+    timer=setInterval(()=>{ if(k<frames.length-1){k++;show();} else stop(); }, +speed.value);
+    show();
+  }
+  next.onclick=()=>{ stop(); if(k<frames.length-1){k++;show();} };
+  prev.onclick=()=>{ stop(); if(k>0){k--;show();} };
+  first.onclick=()=>{ stop(); k=0; show(); };
+  play.onclick=()=> timer?stop():start();
+  speed.onchange=()=>{ if(timer){stop();start();} };
+  return { load(arg){ stop(); frames=buildFrames(arg); k=0; show(); } };
+}
+
+const CTRL = `
+  <div class="ctrl">
+    <button class="first">⏮ 처음</button>
+    <button class="prev">◀ 이전</button>
+    <button class="play pri">▶ 재생</button>
+    <button class="next">다음 ▶</button>
+    <label>속도 <select class="speed"><option value="1400">느리게</option><option value="800" selected>보통</option><option value="350">빠르게</option></select></label>
+  </div>`;
+
+/* ================= 정렬 프레임 만들기 ================= */
+function selFrames(src){
+  const a=[...src], n=a.length, F=[]; let cnt=0, done=new Set();
+  const snap=(o)=>F.push({arr:[...a], cnt, done:new Set(done), ...o});
+  snap({msg:`원본 ${fmt(a)} — 앞자리부터 <b>가장 작은 값</b>을 골라 채웁니다.`, line:0});
+  for(let i=0;i<n-1;i++){
+    let m=i;
+    snap({msg:`<b>${i}번 자리</b>를 채울 차례. 우선 [${i}] = ${a[i]}를 최솟값 후보로 둡니다.`, mark:{[i]:'min'}, tags:{[i]:'최솟값'}, line:3});
+    for(let j=i+1;j<n;j++){
+      cnt++;
+      const smaller=a[j]<a[m];
+      snap({msg:`[${j}] = ${a[j]} 와 최솟값 후보 [${m}] = ${a[m]} 비교 → ${smaller?'<b>더 작다!</b> 후보를 바꿉니다.':'후보보다 작지 않음.'}`, mark:{[m]:'min',[j]:'cmp'}, tags:{[m]:'최솟값',[j]:'비교'}, line:6});
+      if(smaller){ m=j; snap({msg:`최솟값 후보가 [${m}] = ${a[m]} 로 바뀌었습니다.`, mark:{[m]:'min'}, tags:{[m]:'최솟값'}, line:7}); }
+    }
+    if(m!==i){
+      snap({msg:`가장 작은 값 ${a[m]}을 ${i}번 자리의 ${a[i]}와 <b>스왑</b>합니다.`, mark:{[i]:'swp',[m]:'swp'}, tags:{[i]:'스왑',[m]:'스왑'}, line:10});
+      [a[i],a[m]]=[a[m],a[i]];
+    } else {
+      snap({msg:`가장 작은 값이 이미 ${i}번 자리에 있습니다. (자기 자신과 스왑 → 그대로)`, mark:{[i]:'swp'}, tags:{[i]:'제자리'}, line:10});
+    }
+    done.add(i);
+    snap({msg:`<b>${i+1}회전</b> : ${fmt(a)} — ${i}번 자리 확정.`, line:13});
+  }
+  done.add(n-1);
+  snap({msg:`정렬 완료! ${fmt(a)} — 마지막 한 칸은 자동으로 제자리. 비교 <b>${cnt}번</b>`, line:15, end:true});
+  return F;
+}
+function bubFrames(src){
+  const a=[...src], n=a.length, F=[]; let cnt=0, done=new Set();
+  const snap=(o)=>F.push({arr:[...a], cnt, done:new Set(done), ...o});
+  snap({msg:`원본 ${fmt(a)} — 옆 칸끼리 비교해서 <b>큰 값을 뒤로</b> 보냅니다.`, line:0});
+  for(let i=0;i<n-1;i++){
+    let sw=false;
+    snap({msg:`<b>${i+1}회전</b> 시작. 이번 회전은 [${n-1-i}]까지만 비교합니다.`, line:3});
+    for(let j=0;j<n-1-i;j++){
+      cnt++;
+      const big=a[j]>a[j+1];
+      snap({msg:`[${j}] = ${a[j]} 와 [${j+1}] = ${a[j+1]} 비교 → ${big?'<b>앞이 더 크다!</b> 스왑합니다.':'순서가 맞음.'}`, mark:{[j]:'cmp',[j+1]:'cmp'}, tags:{[j]:'비교',[j+1]:'비교'}, line:6});
+      if(big){
+        [a[j],a[j+1]]=[a[j+1],a[j]]; sw=true;
+        snap({msg:`스왑 완료 → ${fmt(a)}`, mark:{[j]:'swp',[j+1]:'swp'}, tags:{[j]:'스왑',[j+1]:'스왑'}, line:7});
+      }
+    }
+    done.add(n-1-i);
+    snap({msg:`<b>${i+1}회전</b> : ${fmt(a)} — 가장 큰 값 ${a[n-1-i]}이 [${n-1-i}]에 확정.`, line:11});
+    if(!sw){
+      for(let t=0;t<n;t++) done.add(t);
+      snap({msg:`이번 회전에 <b>한 번도 스왑하지 않았다</b> → 이미 정렬됨. 여기서 멈춥니다. 비교 <b>${cnt}번</b>`, line:12, end:true});
+      return F;
+    }
+  }
+  for(let t=0;t<n;t++) done.add(t);
+  snap({msg:`정렬 완료! ${fmt(a)} 비교 <b>${cnt}번</b>`, line:14, end:true});
+  return F;
+}
+function insFrames(src){
+  const a=[...src], n=a.length, F=[]; let cnt=0;
+  const snap=(o)=>F.push({arr:[...a], cnt, done:new Set(), ...o});
+  snap({msg:`원본 ${fmt(a)} — [0] 하나만 있는 앞쪽은 이미 정렬된 상태. [1]부터 하나씩 <b>끼워 넣습니다</b>.`, sortedTo:0, line:0});
+  for(let i=1;i<n;i++){
+    const key=a[i]; let j=i-1;
+    snap({msg:`[${i}] = <b>${key}</b> 를 key로 꺼냅니다. (밀다 보면 이 칸이 덮어써지므로 먼저 저장)`, key, sortedTo:i-1, mark:{[i]:'key'}, tags:{[i]:'key'}, line:3});
+    while(j>=0){
+      cnt++;
+      const big=a[j]>key;
+      snap({msg:`[${j}] = ${a[j]} 와 key ${key} 비교 → ${big?'<b>더 크다!</b> 한 칸 뒤로 밉니다.':'key보다 크지 않음 → 멈춤.'}`, key, sortedTo:i-1, mark:{[j]:'cmp'}, tags:{[j]:'비교'}, line:7});
+      if(big){
+        a[j+1]=a[j];
+        snap({msg:`${a[j]}을 [${j+1}]로 밀었습니다. ([${j}]과 [${j+1}]이 잠깐 같은 값 — key를 저장해 둔 이유)`, key, sortedTo:i, mark:{[j+1]:'swp'}, tags:{[j+1]:'밀기'}, line:8});
+        j--;
+      } else break;
+    }
+    if(j<0) snap({msg:`앞쪽 끝까지 왔습니다. key가 가장 작은 값입니다.`, key, sortedTo:i, line:5});
+    a[j+1]=key;
+    snap({msg:`key ${key}를 [${j+1}]에 넣습니다. <b>${i}회전</b> : ${fmt(a)}`, sortedTo:i, mark:{[j+1]:'key'}, tags:{[j+1]:'삽입'}, line:14});
+  }
+  snap({msg:`정렬 완료! ${fmt(a)} 비교 <b>${cnt}번</b>`, sortedTo:n-1, line:17, end:true, all:true});
+  return F;
+}
+
+const CODES = {
+sel:[
+'public static int selectionSort(int[] arr) {',
+'    int compareCnt = 0;',
+'    for (int i = 0; i < arr.length - 1; i++) {',
+'        int minIdx = i;',
+'        for (int j = i + 1; j < arr.length; j++) {',
+'            compareCnt++;',
+'            if (arr[j] < arr[minIdx]) {',
+'                minIdx = j;',
+'            }',
+'        }',
+'        int temp = arr[i];',
+'        arr[i] = arr[minIdx];',
+'        arr[minIdx] = temp;',
+'        // i+1 회전 출력',
+'    }',
+'    return compareCnt;',
+'}'],
+bub:[
+'public static int bubbleSort(int[] arr) {',
+'    int compareCnt = 0;',
+'    for (int i = 0; i < arr.length - 1; i++) {',
+'        boolean swapped = false;',
+'        for (int j = 0; j < arr.length - 1 - i; j++) {',
+'            compareCnt++;',
+'            if (arr[j] > arr[j + 1]) {',
+'                int temp = arr[j];   // 스왑',
+'                arr[j] = arr[j + 1];',
+'                arr[j + 1] = temp;  swapped = true;',
+'            }',
+'        }   // i+1 회전 출력',
+'        if (!swapped) break;',
+'    }',
+'    return compareCnt;',
+'}'],
+ins:[
+'public static int insertionSort(int[] arr) {',
+'    int compareCnt = 0;',
+'    for (int i = 1; i < arr.length; i++) {',
+'        int key = arr[i];',
+'        int j = i - 1;',
+'        while (j >= 0) {',
+'            compareCnt++;',
+'            if (arr[j] > key) {',
+'                arr[j + 1] = arr[j];  // 뒤로 밀기',
+'                j--;',
+'            } else {',
+'                break;',
+'            }',
+'        }',
+'        arr[j + 1] = key;  // 끼워 넣기',
+'        // i 회전 출력',
+'    }',
+'    return compareCnt;',
+'}'],
+bin:[
+'public static int binarySearch(int[] arr, int target) {',
+'    int low = 0;',
+'    int high = arr.length - 1;',
+'    while (low <= high) {',
+'        int mid = (low + high) / 2;',
+'        compareCnt++;',
+'        if (arr[mid] == target) {',
+'            return mid;',
+'        } else if (arr[mid] < target) {',
+'            low = mid + 1;',
+'        } else {',
+'            high = mid - 1;',
+'        }',
+'    }',
+'    return -1;',
+'}'],
+};
+
+const INFO = {
+sel:{lead:'남은 값 중 <b>가장 작은 값을 골라(선택)</b> 앞자리로 보낸다.', sub:'i번 자리에 들어갈 값 = i번 ~ 끝 중 최솟값. 찾아서 i번 자리와 스왑.',
+  pts:['어떤 배열이 들어와도 비교 횟수가 같다 (n=6 → 5+4+3+2+1 = 15)','최솟값 자체가 아니라 <b>인덱스</b>를 기억해야 스왑할 수 있다','스왑은 회전마다 딱 한 번']},
+bub:{lead:'옆 칸끼리 비교해서 <b>큰 값을 뒤로</b> 보낸다. 큰 값이 거품처럼 떠오른다.', sub:'한 회전이 끝나면 가장 큰 값이 맨 뒤에 확정 → 다음 회전은 한 칸 덜 비교.',
+  pts:['회전마다 비교 범위가 한 칸씩 줄어든다','한 회전 동안 스왑이 없으면 이미 정렬된 것 → 멈춘다','이미 정렬된 배열이면 1회전(5번 비교)만에 끝'] },
+ins:{lead:'값을 하나씩 꺼내 <b>앞쪽의 알맞은 자리에 끼워 넣는다</b>. 카드 정리와 같다.', sub:'앞쪽은 늘 정렬된 상태. key보다 큰 값은 한 칸씩 뒤로 밀고 빈자리에 key를 넣는다.',
+  pts:['밀면 key 자리가 덮어써지므로 key를 먼저 저장','더 작은 값을 만나거나 앞쪽 끝에 닿으면 멈춘다','거의 정렬된 배열에서 매우 빠르다'] },
+bin:{lead:'<b>정렬된</b> 배열에서 가운데 값과 비교해 찾는 범위를 <b>반씩</b> 줄인다.', sub:'가운데가 더 작으면 오른쪽 절반, 더 크면 왼쪽 절반만 남긴다. low > high가 되면 없는 값.',
+  pts:['UP/DOWN 숫자 맞히기에서 늘 가운데를 부르는 전략과 같다','1~100은 최대 7번, 1~100만도 최대 20번','배열이 정렬되어 있어야만 쓸 수 있다'] },
+};
+
+/* ================= 탭 · 패널 만들기 ================= */
+const tabs=$('#tabs'), panels=$('#panels');
+ALGOS.forEach((a,idx)=>{
+  const b=document.createElement('button'); b.textContent=a.name; b.dataset.id=a.id;
+  b.onclick=()=>{ tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); panels.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+a.id)); };
+  tabs.appendChild(b);
+  const p=document.createElement('section'); p.className='panel'; p.id='p-'+a.id; panels.appendChild(p);
+  if(idx===0){ b.classList.add('on'); p.classList.add('on'); }
+});
+
+/* ===== 정렬 패널 ===== */
+const SORT_BUILD={sel:selFrames,bub:bubFrames,ins:insFrames};
+['sel','bub','ins'].forEach(id=>{
+  const p=$('#p-'+id), info=INFO[id];
+  p.innerHTML=`
+    <p class="lead">${info.lead}</p><p class="sub">${info.sub}</p>
+    <div class="grid">
+      <div class="stage">
+        <div class="ctrl"><label style="margin-left:0">배열 <input type="text" class="arrIn" value="5, 3, 8, 1, 9, 2"></label>
+          <button class="apply">적용</button>
+          <button class="ex" data-v="1, 2, 3, 5, 8, 9">이미 정렬됨</button>
+          <button class="ex" data-v="9, 8, 5, 3, 2, 1">거꾸로</button>
+          <button class="ex" data-v="5, 3, 8, 1, 9, 2">기본</button></div>
+        ${id==='ins'?'<div class="keybox"></div>':''}
+        <div class="bars"></div>
+        <div class="msg"></div>
+        <div class="stats"><span>단계 <b class="st">0</b></span><span>비교 횟수 <b class="cn">0</b></span></div>
+        ${CTRL}
+        <div class="legend"><span><i style="border-color:var(--accent);background:#e5efff"></i>비교</span><span><i style="border-color:var(--warn);background:#ffe8dc"></i>${id==='ins'?'밀기':'스왑'}</span>${id==='sel'?'<span><i style="border-color:var(--accent);border-style:dashed"></i>최솟값 후보</span>':''}${id==='ins'?'<span><i style="border-color:var(--key);background:#efe6ff"></i>key</span>':''}<span><i style="border-color:#000;background:#000"></i>${id==='ins'?'정렬된 앞쪽':'확정'}</span></div>
+      </div>
+      <div class="side">
+        <h3>핵심</h3><ul>${info.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <h3>코드</h3><pre class="code">${codeHTML(CODES[id])}</pre>
+      </div>
+    </div>`;
+  const bars=$('.bars',p), msg=$('.msg',p), st=$('.st',p), cn=$('.cn',p), pre=$('.code',p), keybox=$('.keybox',p);
+  let maxV=1;
+  const player=makePlayer(p, arr=>{ maxV=Math.max(...arr,1); return SORT_BUILD[id](arr); }, (f,k,len)=>{
+    const cls={};
+    f.arr.forEach((_,i)=>{
+      let c='';
+      if(id==='ins'){ if(f.all || (f.sortedTo!==undefined && i<=f.sortedTo && !(f.mark&&f.mark[i]))) c=f.all?'done':''; }
+      if(f.done.has(i)) c='done';
+      if(f.mark && f.mark[i]) c=f.mark[i];
+      if(f.end) c='done';
+      cls[i]=c;
+    });
+    if(id==='ins' && !f.end){ for(let i=0;i<f.arr.length;i++){ if(f.sortedTo!==undefined && i>f.sortedTo && !(f.mark&&f.mark[i])) cls[i]='off'; } }
+    drawBars(bars,{arr:f.arr,cls,tags:f.tags},maxV);
+    if(keybox) keybox.innerHTML = f.key!==undefined ? `key <span>${f.key}</span>` : '';
+    msg.innerHTML=f.msg; st.textContent=`${k+1} / ${len}`; cn.textContent=f.cnt; hlCode(pre,f.line);
+  });
+  const load=()=>{ const a=parseArr($('.arrIn',p).value); if(!a){ msg.innerHTML='0~99 정수를 쉼표로 2~10개 입력하세요.'; return; } player.load(a); };
+  $('.apply',p).onclick=load;
+  $('.arrIn',p).onkeydown=e=>{ if(e.key==='Enter') load(); };
+  p.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{ $('.arrIn',p).value=b.dataset.v; load(); });
+  load();
+});
+
+/* ===== 이진 탐색 패널 ===== */
+(function(){
+  const p=$('#p-bin'), info=INFO.bin, ARR=[3,8,15,21,34,42,57,63,78,91];
+  p.innerHTML=`
+    <p class="lead">${info.lead}</p><p class="sub">${info.sub}</p>
+    <div class="grid">
+      <div class="stage">
+        <div class="ctrl"><label style="margin-left:0">찾을 값 <input type="text" class="tg" value="63" style="width:80px"></label>
+          <button class="apply">찾기</button>
+          <button class="ex" data-v="63">63</button><button class="ex" data-v="3">3</button><button class="ex" data-v="50">50 (없음)</button></div>
+        <div class="bars"></div>
+        <div class="ptr"></div>
+        <div class="msg"></div>
+        <div class="stats"><span>단계 <b class="st">0</b></span><span>이진 탐색 비교 <b class="cn">0</b></span><span>선형 탐색이었다면 <b class="ln">-</b></span></div>
+        ${CTRL}
+        <div class="legend"><span><i style="border-color:var(--warn);background:#ffe8dc"></i>mid (가운데)</span><span><i style="border-color:var(--line);background:var(--soft);opacity:.3"></i>범위에서 제외</span><span><i style="border-color:var(--ok);background:var(--ok)"></i>찾음</span></div>
+      </div>
+      <div class="side">
+        <h3>핵심</h3><ul>${info.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <h3>코드</h3><pre class="code">${codeHTML(CODES.bin)}</pre>
+      </div>
+    </div>`;
+  const bars=$('.bars',p), ptr=$('.ptr',p), msg=$('.msg',p), st=$('.st',p), cn=$('.cn',p), ln=$('.ln',p), pre=$('.code',p);
+  function build(t){
+    const F=[]; let lo=0, hi=ARR.length-1, cnt=0;
+    const li=ARR.indexOf(t), linear = li>=0 ? li+1 : ARR.length;
+    const snap=o=>F.push({lo,hi,cnt,linear,...o});
+    snap({msg:`정렬된 배열에서 <b>${t}</b>을(를) 찾습니다. 처음 범위는 전체: low = 0, high = ${hi}`, line:2});
+    while(lo<=hi){
+      const mid=Math.floor((lo+hi)/2);
+      snap({mid, msg:`mid = (${lo} + ${hi}) / 2 = <b>${mid}</b> → 가운데 값 ${ARR[mid]}`, line:4});
+      cnt++;
+      if(ARR[mid]===t){ snap({mid, hit:true, msg:`${ARR[mid]} == ${t} → <b>찾았다!</b> 인덱스 ${mid}, 비교 ${cnt}번`, line:7, end:true}); return F; }
+      if(ARR[mid]<t){ snap({mid, msg:`${ARR[mid]} &lt; ${t} → 정답은 <b>오른쪽</b>에 있다. low = ${mid} + 1`, line:9}); lo=mid+1; }
+      else { snap({mid, msg:`${ARR[mid]} &gt; ${t} → 정답은 <b>왼쪽</b>에 있다. high = ${mid} - 1`, line:11}); hi=mid-1; }
+      snap({msg: lo<=hi ? `남은 범위 : [${lo}] ~ [${hi}] (${hi-lo+1}칸)` : `low(${lo}) &gt; high(${hi}) → 찾을 범위가 없어졌다.`, line:3});
+    }
+    snap({msg:`<b>${t}</b>은(는) 배열에 없습니다. -1 반환, 비교 ${cnt}번`, line:14, end:true, none:true});
+    return F;
+  }
+  const player=makePlayer(p, build, (f,k,len)=>{
+    const cls={}, tags={};
+    ARR.forEach((_,i)=>{ if(i<f.lo||i>f.hi) cls[i]='off'; });
+    if(f.mid!==undefined){ cls[f.mid]= f.hit?'hit':'swp'; tags[f.mid]= f.hit?'찾음':'mid'; }
+    drawBars(bars,{arr:ARR,cls,tags},0);
+    ptr.innerHTML = ARR.map((_,i)=>{ const s=[]; if(i===f.lo&&f.lo<=f.hi) s.push('<span class="lo">low</span>'); if(i===f.hi&&f.lo<=f.hi) s.push('<span class="hi">high</span>'); return `<div>${s.join('<br>')}</div>`; }).join('');
+    msg.innerHTML=f.msg; st.textContent=`${k+1} / ${len}`; cn.textContent=f.cnt; ln.textContent = f.end ? f.linear+'번' : '-'; hlCode(pre,f.line);
+  });
+  const load=()=>{ const t=Number($('.tg',p).value); if(!Number.isInteger(t)){ msg.textContent='정수를 입력하세요.'; return; } player.load(t); };
+  $('.apply',p).onclick=load;
+  $('.tg',p).onkeydown=e=>{ if(e.key==='Enter') load(); };
+  p.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{ $('.tg',p).value=b.dataset.v; load(); });
+  load();
+})();
+
+/* ===== 스택 패널 ===== */
+(function(){
+  const SIZE=5, p=$('#p-stk');
+  p.innerHTML=`
+    <p class="lead"><b>나중에</b> 넣은 것이 <b>먼저</b> 나온다 (LIFO). 접시 쌓기와 같다.</p>
+    <p class="sub">top = 들어 있는 개수 = 다음에 넣을 칸의 인덱스. 넣으면 top++, 꺼내면 top--.</p>
+    <div class="grid">
+      <div class="stage">
+        <div class="ops"><input class="v" value="10"><button class="pri push">push</button><button class="pop">pop</button><button class="peek">peek</button><button class="reset">비우기</button><button class="demo">예제 순서 재생</button></div>
+        <div class="stackwrap"><div class="stack"></div></div>
+        <div class="msg">값을 넣고 push를 눌러 보세요.</div>
+        <div class="stats"><span>top <b class="tp">0</b></span><span>크기 <b>${SIZE}</b></span></div>
+        <div class="log"></div>
+      </div>
+      <div class="side">
+        <h3>핵심</h3><ul><li>넣는 곳과 꺼내는 곳이 <b>같다</b> (맨 위 한 곳)</li><li>꺼낸 칸을 0으로 지우지 않아도 된다 — top까지만 출력하므로</li><li>가득 찼는지 : top == 크기 / 비었는지 : top == 0</li><li>예 : 웹 브라우저 뒤로 가기, 실행 취소(Ctrl+Z)</li></ul>
+        <h3>코드</h3><pre class="code">${codeHTML(['static int[] stack = new int[SIZE];','static int top = 0;','','public static void push(int value) {','    if (top == SIZE) { /* 가득 참 */ return; }','    stack[top] = value;','    top++;','}','','public static int pop() {','    if (top == 0) { /* 비어 있음 */ return -1; }','    top--;','    return stack[top];','}','','public static int peek() {','    if (top == 0) return -1;','    return stack[top - 1];','}'])}</pre>
+      </div>
+    </div>`;
+  const arr=new Array(SIZE).fill(null); let top=0, busy=false;
+  const box=$('.stack',p), msg=$('.msg',p), tp=$('.tp',p), log=$('.log',p), pre=$('.code',p), vin=$('.v',p);
+  function draw(hi, hiCls){
+    box.innerHTML='';
+    for(let i=0;i<SIZE;i++){
+      const c=document.createElement('div');
+      c.className='cell'+(i<top?' full':'')+(i===hi?' '+hiCls:'');
+      c.innerHTML=`<span class="idx">[${i}]</span>${i<top||i===hi&&hiCls==='out'?arr[i]:''}${i===top?'<span class="mark">← top</span>':''}${i===top-1?'<span class="mark" style="top:-2px;color:var(--mute)">맨 위</span>':''}`;
+      if(i===top && i===top-1) {}
+      box.appendChild(c);
+    }
+    tp.textContent=top;
+  }
+  const L=t=>{ const d=document.createElement('div'); d.textContent=t; log.appendChild(d); log.scrollTop=1e9; };
+  function push(v){ if(top===SIZE){ msg.innerHTML='top == 크기 → <b>스택이 가득 찼습니다.</b>'; hlCode(pre,4); L(`push(${v}) → 가득 참`); draw(); return; } arr[top]=v; top++; msg.innerHTML=`stack[${top-1}] = ${v} 넣고 top++ → top = ${top}`; hlCode(pre,5); L(`push(${v})  ${fmt(arr.slice(0,top))}`); draw(top-1,'new'); }
+  function pop(){ if(top===0){ msg.innerHTML='top == 0 → <b>스택이 비어 있습니다.</b> -1 반환'; hlCode(pre,10); L('pop() → 비어 있음'); draw(); return; } top--; msg.innerHTML=`top-- → top = ${top}, stack[${top}] = <b>${arr[top]}</b> 반환`; hlCode(pre,12); L(`pop() → ${arr[top]}  ${fmt(arr.slice(0,top))}`); draw(top,'out'); }
+  function peek(){ if(top===0){ msg.innerHTML='비어 있어서 -1 반환'; hlCode(pre,16); L('peek() → 비어 있음'); draw(); return; } msg.innerHTML=`stack[top - 1] = stack[${top-1}] = <b>${arr[top-1]}</b> (꺼내지 않음, top 그대로)`; hlCode(pre,17); L(`peek() → ${arr[top-1]}`); draw(top-1,'new'); }
+  $('.push',p).onclick=()=>{ const v=parseInt(vin.value); if(!(v>0)){ msg.textContent='양수를 입력하세요.'; return; } push(v); vin.value=v+10; };
+  $('.pop',p).onclick=pop; $('.peek',p).onclick=peek;
+  $('.reset',p).onclick=()=>{ top=0; arr.fill(null); log.innerHTML=''; msg.textContent='비웠습니다.'; vin.value=10; draw(); };
+  $('.demo',p).onclick=()=>{
+    if(busy) return; busy=true; $('.reset',p).onclick();
+    const seq=[()=>push(10),()=>push(20),()=>push(30),pop,peek,()=>push(40),()=>push(50),()=>push(60),()=>push(70),pop,pop,pop,pop,pop,pop];
+    let i=0; const t=setInterval(()=>{ seq[i++](); if(i===seq.length){ clearInterval(t); busy=false; } },900);
+  };
+  draw();
+})();
+
+/* ===== 큐 패널 ===== */
+(function(){
+  const SIZE=5, p=$('#p-que');
+  p.innerHTML=`
+    <p class="lead"><b>먼저</b> 넣은 것이 <b>먼저</b> 나온다 (FIFO). 줄 서기와 같다.</p>
+    <p class="sub">뒤(rear)로 넣고 앞(front)에서 꺼낸다. 일반 큐는 꺼낼 때 당기고, 원형 큐는 위치만 돌린다.</p>
+    <div class="grid">
+      <div class="stage">
+        <div class="ops"><span class="seg"><button class="m1 on">일반 큐</button><button class="m2">원형 큐</button></span>
+          <input class="v" value="1"><button class="pri enq">enqueue</button><button class="deq">dequeue</button><button class="reset">비우기</button><button class="demo">예제 순서 재생</button></div>
+        <div class="view"></div>
+        <div class="msg">값을 넣고 enqueue를 눌러 보세요.</div>
+        <div class="stats"><span>개수 <b class="ct">0</b></span><span class="fr"></span><span>크기 <b>${SIZE}</b></span><span class="mv"></span></div>
+        <div class="log"></div>
+      </div>
+      <div class="side">
+        <h3>핵심</h3><ul class="pts"></ul>
+        <h3>코드</h3><pre class="code"></pre>
+      </div>
+    </div>`;
+  const CODE1=['static int[] queue = new int[SIZE];','static int queueCnt = 0;','','public static void enqueue(int value) {','    if (queueCnt == SIZE) { /* 가득 참 */ return; }','    queue[queueCnt] = value;','    queueCnt++;','}','','public static int dequeue() {','    if (queueCnt == 0) { /* 비어 있음 */ return -1; }','    int value = queue[0];','    for (int i = 0; i < queueCnt - 1; i++) {','        queue[i] = queue[i + 1];   // 당기기','    }','    queueCnt--;','    return value;','}'];
+  const CODE2=['static int front = 0, rear = 0, cqCnt = 0;','','public static void cqEnqueue(int value) {','    if (cqCnt == SIZE) { /* 가득 참 */ return; }','    cq[rear] = value;','    rear = (rear + 1) % SIZE;','    cqCnt++;','}','','public static int cqDequeue() {','    if (cqCnt == 0) { /* 비어 있음 */ return -1; }','    int value = cq[front];','    front = (front + 1) % SIZE;','    cqCnt--;','    return value;','}'];
+  const PTS1=['꺼낼 때마다 뒤 값들을 한 칸씩 <b>당긴다</b>','값이 많을수록 꺼내는 데 시간이 오래 걸린다 (옮긴 횟수 확인)','앞은 항상 [0], 뒤는 [개수]'];
+  const PTS2=['당기기 없이 front, rear <b>위치만</b> 움직인다','마지막 칸 다음은 다시 [0] → (위치 + 1) % SIZE','front == rear는 "비었다"일 수도, "가득 찼다"일 수도 있다 → 개수를 따로 센다'];
+  let mode=1, busy=false;
+  let q=new Array(SIZE).fill(null), cnt=0, moves=0;
+  let cq=new Array(SIZE).fill(null), front=0, rear=0, cc=0;
+  const view=$('.view',p), msg=$('.msg',p), ct=$('.ct',p), fr=$('.fr',p), mv=$('.mv',p), log=$('.log',p), pre=$('.code',p), pts=$('.pts',p), vin=$('.v',p);
+  const L=t=>{ const d=document.createElement('div'); d.textContent=t; log.appendChild(d); log.scrollTop=1e9; };
+  function cell(i,val,cls){ return `<div class="cell ${cls}"><span class="idx">[${i}]</span>${val??''}</div>`; }
+  function draw(hi={}){
+    if(mode===1){
+      view.innerHTML=`<div class="qmarks">${q.map((_,i)=>`<div style="color:var(--warn)">${i===0&&cnt>0?'front<br>(꺼내는 곳)':''}</div>`).join('')}</div>
+        <div class="qrow">${q.map((v,i)=>cell(i,i<cnt||hi[i]==='out'?v:'',(i<cnt?'full ':'')+(hi[i]||''))).join('')}</div>
+        <div class="qmarks">${q.map((_,i)=>`<div style="color:var(--accent)">${i===cnt&&cnt<SIZE?'↑ 넣는 곳':''}</div>`).join('')}</div>`;
+      ct.textContent=cnt; fr.innerHTML=''; mv.innerHTML=`당기기로 옮긴 횟수 <b>${moves}</b>`;
+    } else {
+      const R=110, C=150;
+      const cells=cq.map((v,i)=>{ const ang=-Math.PI/2 + i*2*Math.PI/SIZE; const x=C+R*Math.cos(ang)-35, y=C+R*Math.sin(ang)-28;
+        const inQ = cc>0 && ((i-front+SIZE)%SIZE) < cc;
+        const marks=[i===front?'<span style="color:var(--warn)">front</span>':'', i===rear?'<span style="color:var(--accent)">rear</span>':''].filter(Boolean).join(' ');
+        return `<div class="cell ${inQ?'full':''} ${hi[i]||''}" style="left:${x}px;top:${y}px"><span class="idx">[${i}]</span>${inQ||hi[i]==='out'?v:''}<span style="position:absolute;bottom:-20px;font-size:12px;font-weight:800;white-space:nowrap">${marks}</span></div>`; }).join('');
+      view.innerHTML=`<div class="ring">${cells}<div class="center">끝 칸 [4] 다음은<br>다시 [0]</div></div>
+        <div class="rawrow">실제 배열 ${cq.map(v=>`<span>${v??'·'}</span>`).join('')} front : ${front}, rear : ${rear}</div>`;
+      ct.textContent=cc; fr.innerHTML=`front <b>${front}</b> rear <b>${rear}</b>`; mv.innerHTML=`당기기 <b>없음</b>`;
+    }
+  }
+  function enq(v){
+    if(mode===1){
+      if(cnt===SIZE){ msg.innerHTML='<b>큐가 가득 찼습니다.</b>'; hlCode(pre,4); L(`enqueue(${v}) → 가득 참`); return draw(); }
+      q[cnt]=v; cnt++; msg.innerHTML=`queue[${cnt-1}] = ${v}, 개수 ${cnt}`; hlCode(pre,5); L(`enqueue(${v})  ${fmt(q.slice(0,cnt))}`); draw({[cnt-1]:'new'});
+    } else {
+      if(cc===SIZE){ msg.innerHTML='개수 == 크기 → <b>원형 큐가 가득 찼습니다.</b>'; hlCode(pre,3); L(`enqueue(${v}) → 가득 참`); return draw(); }
+      const at=rear; cq[rear]=v; rear=(rear+1)%SIZE; cc++;
+      msg.innerHTML=`cq[${at}] = ${v}, rear = (${at} + 1) % ${SIZE} = <b>${rear}</b>`; hlCode(pre,5); L(`enqueue(${v})  rear → ${rear}`); draw({[at]:'new'});
+    }
+  }
+  function deq(){
+    if(mode===1){
+      if(cnt===0){ msg.innerHTML='<b>큐가 비어 있습니다.</b> -1 반환'; hlCode(pre,10); L('dequeue() → 비어 있음'); return draw(); }
+      const v=q[0]; const m=cnt-1;
+      for(let i=0;i<cnt-1;i++) q[i]=q[i+1];
+      cnt--; moves+=m;
+      msg.innerHTML=`<b>${v}</b> 반환. 뒤 값 ${m}개를 한 칸씩 앞으로 당겼습니다.`; hlCode(pre,13); L(`dequeue() → ${v}  ${fmt(q.slice(0,cnt))}`);
+      const hi={}; for(let i=0;i<cnt;i++) hi[i]='out'; draw(hi);
+    } else {
+      if(cc===0){ msg.innerHTML='개수 == 0 → <b>원형 큐가 비어 있습니다.</b> -1 반환'; hlCode(pre,10); L('dequeue() → 비어 있음'); return draw(); }
+      const at=front, v=cq[front]; front=(front+1)%SIZE; cc--;
+      msg.innerHTML=`cq[${at}] = <b>${v}</b> 반환, front = (${at} + 1) % ${SIZE} = <b>${front}</b> (값은 옮기지 않음)`; hlCode(pre,12); L(`dequeue() → ${v}  front → ${front}`); draw({[at]:'out'});
+    }
+  }
+  function reset(){ q.fill(null); cnt=0; moves=0; cq.fill(null); front=rear=cc=0; log.innerHTML=''; vin.value=1; msg.textContent='비웠습니다.'; draw(); }
+  function setMode(m){ mode=m; $('.m1',p).classList.toggle('on',m===1); $('.m2',p).classList.toggle('on',m===2); pre.innerHTML=codeHTML(m===1?CODE1:CODE2); pts.innerHTML=(m===1?PTS1:PTS2).map(x=>`<li>${x}</li>`).join(''); reset(); msg.textContent='값을 넣고 enqueue를 눌러 보세요.'; }
+  $('.m1',p).onclick=()=>!busy&&setMode(1); $('.m2',p).onclick=()=>!busy&&setMode(2);
+  $('.enq',p).onclick=()=>{ const v=parseInt(vin.value); if(!(v>0)){ msg.textContent='양수를 입력하세요.'; return; } enq(v); vin.value=v+1; };
+  $('.deq',p).onclick=deq; $('.reset',p).onclick=reset;
+  $('.demo',p).onclick=()=>{
+    if(busy) return; busy=true; reset();
+    const seq = mode===1 ? [()=>enq(1),()=>enq(2),()=>enq(3),deq,()=>enq(4),()=>enq(5),deq,deq,deq,deq,deq]
+                         : [()=>enq(1),()=>enq(2),()=>enq(3),()=>enq(4),()=>enq(5),deq,deq,()=>enq(6),()=>enq(7),()=>enq(8)];
+    let i=0; const t=setInterval(()=>{ seq[i++](); if(i===seq.length){ clearInterval(t); busy=false; } },900);
+  };
+  setMode(1);
+})();
+</script>
+</body>
+</html>
