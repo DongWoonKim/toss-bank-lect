@@ -56,7 +56,31 @@ public class L_String {
 
     }
 
+    // 5. equals(String targetStr)
+    // 두 문자열의 값을 비교하여 같으면 true, 다르면 false를 반환한다.
+    public static void exam5() {
+        String str1 = "hello1";
+        String str2 = "hello2";
+
+        System.out.println(str1.equals(str2));
+    }
+
+    // 6. contains(CharSequence s)
+    // 문자열이 특정 문자열을 포함하고 있는지 확인한다.
+    public static void exam6() {
+        String str = "hello";
+        System.out.println(str.contains("ell"));
+    }
+
+    // 7. replace(char oldChar, char newChar)
+    // 문자열 내의 특정 문자 또는 문자열을 다른 문자 또는 문자열로 대체한다.
+    public static void exam7() {
+        String str = "hello";
+        String newStr = str.replace('l', 'L');
+        System.out.println(newStr);
+    }
+
     static void main(String[] args) {
-        exam4();
+        exam7();
     }
 }
