@@ -29,6 +29,17 @@ public class M_atm {
         return sc.nextInt();
     }
 
+    public static int getMoney() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("금액을 입력하세요.");
+
+        return sc.nextInt();
+    }
+
+    public static int deposit(int balance, int money) {
+        return balance + money;
+    }
+
     static void main(String[] args) {
 
         // 비밀번호 확인
@@ -55,11 +66,22 @@ public class M_atm {
             System.out.println("비밀번호가 틀렸습니다. (남은 기회 : " + (MAX_TRY - tryCnt) + "번)");
         }
 
+        int balance = 0;
         while (true) {
             printMenu();
             int choice = getChoice();
+            int money = 0;
 
             switch (choice) {
+                case 1:
+                    money = getMoney();
+                    if ( money <= 0 ) {
+                        System.out.println("0원보다 큰 금액을 넣으세요.");
+                    } else {
+                        balance = deposit(balance, money);
+                        System.out.println(money + "원이 입금되었습니다.");
+                    }
+                    break;
                 case 4:
                     System.out.println("이용해주셔서 감사합니다.");
                     return;
