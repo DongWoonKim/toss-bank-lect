@@ -5,6 +5,14 @@
 <blockquote>
 
 <details open>
+<summary><b>12.28</b></summary>
+
+1. 복습-K(회원관리프로그램), L(String클래스), M(ATM프로그램)
+2. 필수 : (계산기_메뉴) -> 빙고_게임
+3. 선택 : 07번부터 진행
+
+</details>
+<details>
 <summary><b>12.24</b></summary>
 
 1. 복습-J(1차원 배열), J2(다차원 배열)
