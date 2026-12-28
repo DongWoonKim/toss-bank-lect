@@ -3,7 +3,10 @@ import java.util.Scanner;
 public class K_member_management {
 
     // 전역변수
+    // 요금제
     static int totalCnt = 0;
+    // 현재 회원수
+    static int memberCnt = 0;
 
     public static int printPricePlan() {
 
@@ -28,11 +31,32 @@ public class K_member_management {
     // 회원추가
     public static void addMember(String[][] members) {
 
+        // 1-1. 회원이 꽉찼을 때 -> 추가 x '회원이 꽉 찼습니다.'를 사용자한테 안내
+        if ( memberCnt >= totalCnt ) {
+            System.out.println("회원이 꽉 찼습니다.");
+            return;
+        }
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("이름을 입력해주세요.");
+        String name = sc.nextLine();
+        System.out.println("이메일을 입력해주세요.");
+        String email = sc.nextLine();
+        System.out.println("연락처를 입력해주세요.");
+        String phone = sc.nextLine();
+
+        // 저장
+        members[memberCnt][0] = name;
+        members[memberCnt][1] = email;
+        members[memberCnt][2] = phone;
+
     }
 
     // 회원전체 조회
     public static void selectAll(String[][] members) {
-
+        for (int i = 0; i < members.length; i++) {
+            System.out.printf("[이름] %s, [메일] %s, [연락처] %s \n", members[i][0], members[i][1], members[i][2]);
+        }
     }
 
     static void main(String[] args) {
