@@ -16,6 +16,19 @@ public class M_atm {
         return sc.nextInt();
     }
 
+    public static void printMenu() {
+        System.out.println("============== ATM ==============");
+        System.out.println("[1]입금 [2]출금 [3]잔액 조회 [4]종료");
+        System.out.println("=================================");
+    }
+
+    public static int getChoice() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("원하는 번호를 입력하세요.");
+
+        return sc.nextInt();
+    }
+
     static void main(String[] args) {
 
         // 비밀번호 확인
@@ -40,6 +53,20 @@ public class M_atm {
 
             // 현재 몇 번 틀렸는지만 출력해주세요
             System.out.println("비밀번호가 틀렸습니다. (남은 기회 : " + (MAX_TRY - tryCnt) + "번)");
+        }
+
+        while (true) {
+            printMenu();
+            int choice = getChoice();
+
+            switch (choice) {
+                case 4:
+                    System.out.println("이용해주셔서 감사합니다.");
+                    return;
+                default:
+                    System.out.println("잘 못 누르셨습니다.");
+            }
+
         }
 
     }
