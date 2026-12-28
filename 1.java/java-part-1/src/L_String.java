@@ -80,7 +80,30 @@ public class L_String {
         System.out.println(newStr);
     }
 
+    // 8. indexOf(String str) 및 lastIndexOf(String str)
+    // 특정 문자열이 처음 또는 마지막으로 나타나는 위치를 반환한다.
+    public static void exam8() {
+        String str = "hello";
+
+        int index = str.indexOf("l");
+        int lasted = str.lastIndexOf("l");
+
+        System.out.println(index);
+        System.out.println(lasted);
+    }
+
+    // 9. StringBuilder 및 StringBuffer
+    // StringBuilder와 StringBuffer는 가변(mutable) 문자열을 다루기 위한 클래스이다.
+    // StringBuilder는 성능이 우수하며, StringBuffer는 스레드 안전(thread-safe)한 버전이다.
+    public static void exam9() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("hello");
+        sb.append(" world");
+        String result = sb.toString();
+        System.out.println(result);
+    }
+
     static void main(String[] args) {
-        exam7();
+        exam8();
     }
 }
