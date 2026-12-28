@@ -40,6 +40,10 @@ public class M_atm {
         return balance + money;
     }
 
+    public static int withdraw(int balance, int money) {
+        return balance - money;
+    }
+
     static void main(String[] args) {
 
         // 비밀번호 확인
@@ -81,6 +85,20 @@ public class M_atm {
                         balance = deposit(balance, money);
                         System.out.println(money + "원이 입금되었습니다.");
                     }
+                    break;
+                case 2:
+                    money = getMoney();
+                    if ( money <= 0 ) {
+                        System.out.println("0원보다 큰 금액을 넣으세요.");
+                    } else if( money > balance ) {
+                        System.out.println("잔액이 부족합니다.");
+                    }else {
+                        balance = withdraw(balance, money);
+                        System.out.println(money + "원이 출금되었습니다.");
+                    }
+                    break;
+                case 3:
+                    System.out.println("현재 잔액은 " + balance + "원입니다.");
                     break;
                 case 4:
                     System.out.println("이용해주셔서 감사합니다.");
