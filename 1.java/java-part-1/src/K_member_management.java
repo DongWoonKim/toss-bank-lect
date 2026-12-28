@@ -45,12 +45,32 @@ public class K_member_management {
         System.out.println("연락처를 입력해주세요.");
         String phone = sc.nextLine();
 
+        // checkMail : 이미 기회원이면 "이미 존재하는 회원입니다."
+        if ( checkMail(members, email) ) {
+            System.out.println("이미 존재하는 회원입니다.");
+            return;
+        }
+
         // 저장
         members[memberCnt][0] = name;
         members[memberCnt][1] = email;
         members[memberCnt][2] = phone;
 
     }
+
+    public static boolean checkMail(String[][] members, String email) {
+
+        // String str = "Hello";
+        // null.equals(str); -> X(null은 equals를 쓸 수 없다)
+        // "hello".equals(str);
+        for ( int i = 0; i < members.length; i++ ) {
+            if ( email.equals( members[i][1] ) ) return true;
+        }
+
+        return false;
+    }
+
+
 
     // 회원전체 조회
     public static void selectAll(String[][] members) {
@@ -76,8 +96,10 @@ public class K_member_management {
             System.out.println(menu);
             switch (menu) {
                 case 1:
+                    addMember(members);
                     break;
                 case 4:
+                    selectAll(members);
                     break;
                 case 7:
                     System.out.println("이용해주셔서 감사합니다.");
