@@ -21,7 +21,18 @@ public class L_String {
 
     }
 
+    // 2. substring(int beginIndex, int endIndex)
+    // 문자열의 특정 부분을 추출하여 반환한다.
+    public static void exam2() {
+        String str = "algorithm";
+
+        // beginIndex포함, endIndex 포함하지 않음 -> 0 ~ 4
+        String sub = str.substring(0, 5);
+        System.out.println(sub);
+
+    }
+
     static void main(String[] args) {
-        exam1();
+        exam2();
     }
 }
