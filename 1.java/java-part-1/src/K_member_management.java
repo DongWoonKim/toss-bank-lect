@@ -93,6 +93,42 @@ public class K_member_management {
         System.out.println("찾으시는 회원이 없습니다.");
     }
 
+    public static void selectByName(String[][] members) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("[조회] 이름을 입력해주세요.");
+        String name = sc.nextLine();
+
+        for ( int i = 0; i < members.length; i++ ) {
+            if ( name.equals(members[i][0]) ) {
+                System.out.printf("[이름] %s, [메일] %s, [연락처] %s \n", members[i][0], members[i][1], members[i][2]);
+                return;
+            }
+        }
+
+        System.out.println("찾으시는 회원이 없습니다.");
+    }
+
+    public static void updateMember(String[][] members) {
+
+        // 이메일을 입력받는다. -> 수정 : 이름, 이메일, 연락처
+        Scanner sc = new Scanner(System.in);
+        System.out.println("[수정] 이메일을 입력해주세요.");
+        String email = sc.nextLine();
+        // 이메일 조회
+        int idx = -1;
+        for ( int i = 0 ; i < members.length; i++ ) {
+            if ( email.equals(members[i][1]) ) {
+                idx = i;
+                break;
+            }
+        }
+
+        // 해당 정보를 찾았으면 그행의 값을 수정한다. -> 사용자한테 수정할 정보들을 받는다.
+
+        System.out.println("수정이 완료되었습니다.");
+    }
+
     static void main(String[] args) {
 
         // 1. 요금제 선택 -> 그에 맞는 2차원 배열의(요금제에 따른 행 3열) 저장소가 생긴다(database)
@@ -116,10 +152,15 @@ public class K_member_management {
                     selectByEmail(members);
                     break;
                 case 3:
-//                    selectByName(members);
+                    selectByName(members);
                     break;
                 case 4:
                     selectAll(members);
+                    break;
+                case 5:
+                    updateMember(members);
+                    break;
+                case 6:
                     break;
                 case 7:
                     System.out.println("이용해주셔서 감사합니다.");
