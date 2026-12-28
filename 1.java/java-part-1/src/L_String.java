@@ -32,7 +32,31 @@ public class L_String {
 
     }
 
+    // 3. split(String regex)
+    // 주어진 정규 표현식을 기준으로 문자열을 분리하여 배열로 반환한다.
+    public static void exam3() {
+
+        String packet = "one#two#three#four";
+        String[] split = packet.split("#");
+        for ( String s : split ) {
+            System.out.println(s);
+        }
+
+    }
+
+    // 4. toCharArray()
+    // 문자열을 문자 배열로 반환한다.
+    public static void exam4() {
+        String str = "hello";
+        char[] chars = str.toCharArray();
+
+        for ( char c : chars ) {
+            System.out.println(c);
+        }
+
+    }
+
     static void main(String[] args) {
-        exam2();
+        exam4();
     }
 }
