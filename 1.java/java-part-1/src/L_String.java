@@ -101,9 +101,27 @@ public class L_String {
         sb.append(" world");
         String result = sb.toString();
         System.out.println(result);
+
+        StringBuffer sf = new StringBuffer();
+        sf.append("hello2");
+        sf.append(" world2");
+        result = sf.toString();
+        System.out.println(result);
+    }
+
+    // 10. reverse()
+    // 문자열을 뒤집는다.
+    // String자체에는 reverse()없지만, StringBuilder를 통해서 문자열을 뒤집을 수 있다.
+    public static void exam10() {
+
+        String str = "hello";
+        StringBuilder sb = new StringBuilder(str);
+        String result = sb.reverse().toString();
+        System.out.println(result);
+
     }
 
     static void main(String[] args) {
-        exam8();
+        exam10();
     }
 }
