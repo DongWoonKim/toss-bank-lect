@@ -70,13 +70,27 @@ public class K_member_management {
         return false;
     }
 
-
-
     // 회원전체 조회
     public static void selectAll(String[][] members) {
-        for (int i = 0; i < members.length; i++) {
+        for (int i = 0; i < memberCnt; i++) {
             System.out.printf("[이름] %s, [메일] %s, [연락처] %s \n", members[i][0], members[i][1], members[i][2]);
         }
+    }
+
+    public static void selectByEmail(String[][] members) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("[조회] 이메일을 입력해주세요.");
+        String email = sc.nextLine();
+
+        for ( int i = 0; i < members.length; i++ ) {
+            if ( email.equals(members[i][1]) ) {
+                System.out.printf("[이름] %s, [메일] %s, [연락처] %s \n", members[i][0], members[i][1], members[i][2]);
+                return;
+            }
+        }
+
+        System.out.println("찾으시는 회원이 없습니다.");
     }
 
     static void main(String[] args) {
@@ -97,6 +111,12 @@ public class K_member_management {
             switch (menu) {
                 case 1:
                     addMember(members);
+                    break;
+                case 2:
+                    selectByEmail(members);
+                    break;
+                case 3:
+//                    selectByName(members);
                     break;
                 case 4:
                     selectAll(members);
