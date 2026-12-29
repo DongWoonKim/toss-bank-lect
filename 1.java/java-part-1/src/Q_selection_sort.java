@@ -57,8 +57,10 @@ public class Q_selection_sort {
         System.out.println("[원본]");
         printArray(origin);
 
+        System.out.println("[정렬]");
         int[] copied = copyArray(origin);
         selectionSort( copied );
+        printArray( copied );
 
     }
 
