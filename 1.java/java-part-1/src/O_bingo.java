@@ -76,6 +76,18 @@ public class O_bingo {
         }
 
         // 2. 세로
+        for ( int j = 0; j < SIZE; j++ ) {
+            // 행의 0을 카운팅
+            int cnt = 0;
+            for ( int i = 0; i < SIZE; i++ ) {
+                if ( board[i][j] == 0 ) {
+                    cnt++;
+                }
+            }
+            if ( cnt == SIZE ) {
+                bingo++;
+            }
+        }
 
         // 3. 대각선
 
