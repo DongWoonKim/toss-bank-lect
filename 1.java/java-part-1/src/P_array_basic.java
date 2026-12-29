@@ -52,6 +52,19 @@ public class P_array_basic {
         return minIdx;
     }
 
+    public static int countAbove(int[] arr, double standard) {
+
+        int cnt = 0;
+
+        for ( int i = 0; i < arr.length; i++ ) {
+            if ( arr[i] >= standard ) {
+                cnt++;
+            }
+        }
+
+        return cnt;
+    }
+
     static void main(String[] args) {
 
         int[] scores = {85, 92, 78, 64, 99, 71, 88};
@@ -67,6 +80,7 @@ public class P_array_basic {
         int minIdx = minIndex(scores);
         System.out.println("최고점 : " + scores[maxIdx] + " (" + maxIdx + ")");
         System.out.println("최저점 : " + scores[minIdx] + " (" + minIdx + ")");
+        System.out.println("평균 이상 : " + countAbove(scores, avg) + "명");
 
     }
 }
