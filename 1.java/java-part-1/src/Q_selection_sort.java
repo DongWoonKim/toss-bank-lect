@@ -29,8 +29,26 @@ public class Q_selection_sort {
     // * 선택 정렬
     // i 번째 자리에 들어갈 값 = i ~ 끝 중 가장 작은 값 -> 찾아서 i번째와 스왑
     public static void selectionSort(int[] arr) {
+        // 5, 3, 8, 1, 9, 2
+        // i : 5
+        // j : 3, 8, 1, 9, 2 => 최소값 : 1
+        // 1, 3, 8, 5, 9, 2
+        // i : 3
+        // j : 8, 5, 9, 2 => 최소값 : 2
+        // 1, 2, 8, 5, 9, 3
 
-        
+        for ( int i = 0; i < arr.length - 1; i++ ) {
+            int minIdx = i;
+            for ( int j = i + 1; j < arr.length; j++ ) {
+               if ( arr[j] < arr[minIdx] ) {
+                   minIdx = j;
+               }
+            }
+
+            int temp = arr[i];
+            arr[i] = arr[minIdx];
+            arr[minIdx] = temp;
+        }
 
     }
 
@@ -39,7 +57,7 @@ public class Q_selection_sort {
         System.out.println("[원본]");
         printArray(origin);
 
-        int[] copied = copyArray(orgin);
+        int[] copied = copyArray(origin);
         selectionSort( copied );
 
     }
