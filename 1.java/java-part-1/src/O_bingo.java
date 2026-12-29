@@ -39,6 +39,23 @@ public class O_bingo {
 
     }
 
+    public static void printBoard(int[][] board) {
+
+        for ( int i = 0; i < SIZE; i++ ) {
+            for ( int j = 0; j < SIZE; j++ ) {
+
+                if ( board[i][j] == 0 ) {
+                    System.out.print("   X");
+                } else {
+                    System.out.printf("%4d", board[i][j]);
+                }
+
+            }
+            System.out.println();
+        }
+
+    }
+
     static void main(String[] args) {
 
         // 1. 판을 채워주세요.
@@ -46,6 +63,22 @@ public class O_bingo {
         int[][] board = new int[SIZE][SIZE];
         fillBoard( board );
         shuffleBoard( board );
+
+        int count = 0;
+
+        while ( true ) {
+
+            printBoard( board );
+            int bingo = countBingo( board );
+            System.out.println("현재 빙고 : " + bingo + "줄");
+
+            if (  ) {
+                // 빙고 ~줄 완성! ~번만에 성공했습니다.
+                System.out.println();
+                return;
+            }
+
+        }
 
 
     }
