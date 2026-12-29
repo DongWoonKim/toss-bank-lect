@@ -24,6 +24,10 @@ public class P_array_basic {
         return total;
     }
 
+    public static double average(int[] arr) {
+        return (double) sum(arr) / arr.length;
+    }
+
     static void main(String[] args) {
 
         int[] scores = {85, 92, 78, 64, 99, 71, 88};
@@ -34,6 +38,11 @@ public class P_array_basic {
         double avg = average(scores);
         System.out.println("합계 : " + sum(scores));
         System.out.printf("평균 : %.2f\n", avg);
+
+        int maxIdx = maxIndex(scores);
+        int minIdx = minIndex(scores);
+        System.out.println("최고점 : " + scores[maxIdx] + " (" + maxIdx + ")");
+        System.out.println("최저점 : " + scores[minIdx] + " (" + minIdx + ")");
 
     }
 }
