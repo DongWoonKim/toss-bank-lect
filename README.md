@@ -17,6 +17,13 @@
 <summary><b>📅 26.12</b></summary>
 <blockquote>
 <details open>
+<summary><b>12.29</b></summary>
+
+1. [java-part-1(O, P, Q(Selectin, Insertion))](https://github.com/DongWoonKim/toss-bank-lect/tree/master/1.java/java-part-1/src)
+
+</details>
+
+<details>
 <summary><b>12.28</b></summary>
 
 1. [java-part-1(K, L, M)](https://github.com/DongWoonKim/toss-bank-lect/tree/master/1.java/java-part-1/src)

@@ -5,6 +5,14 @@
 <blockquote>
 
 <details open>
+<summary><b>12.29</b></summary>
+
+1. [복습] 필수 : 빙고게임, 배열 기본 알고리즘, (선택, 삽입)정렬
+2. [실습] 선택 : 09버블정렬 -> 11이진탐색 -> 12스택 -> 13큐 or 알고리즘
+
+</details>
+
+<details>
 <summary><b>12.28</b></summary>
 
 1. 복습-K(회원관리프로그램), L(String클래스), M(ATM프로그램)
