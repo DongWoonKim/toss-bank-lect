@@ -56,6 +56,32 @@ public class O_bingo {
 
     }
 
+    public static int countBingo(int[][] board) {
+
+        int bingo = 0;
+
+        // 카운팅 로직
+        // 1. 가로
+        for ( int i = 0; i < SIZE; i++ ) {
+            // 열의 0을 카운팅
+            int cnt = 0;
+            for ( int j = 0; j < SIZE; j++ ) {
+                if ( board[i][j] == 0 ) {
+                    cnt++;
+                }
+            }
+            if ( cnt == SIZE ) {
+                bingo++;
+            }
+        }
+
+        // 2. 세로
+
+        // 3. 대각선
+
+        return bingo;
+    }
+
     static void main(String[] args) {
 
         // 1. 판을 채워주세요.
