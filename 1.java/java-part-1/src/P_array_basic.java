@@ -28,6 +28,30 @@ public class P_array_basic {
         return (double) sum(arr) / arr.length;
     }
 
+    public static int maxIndex(int[] arr) {
+        int maxIdx = 0;
+
+        for ( int i = 1; i < arr.length; i++ ) {
+            if ( arr[i] > arr[maxIdx] ) {
+                maxIdx = i;
+            }
+        }
+
+        return maxIdx;
+    }
+
+    public static int minIndex(int[] arr) {
+        int minIdx = 0;
+
+        for ( int i = 1; i < arr.length; i++ ) {
+            if ( arr[i] < arr[minIdx] ) {
+                minIdx = i;
+            }
+        }
+
+        return minIdx;
+    }
+
     static void main(String[] args) {
 
         int[] scores = {85, 92, 78, 64, 99, 71, 88};
