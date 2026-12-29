@@ -90,6 +90,29 @@ public class O_bingo {
         }
 
         // 3. 대각선
+        // 정방향 : [0][0], [1][1],..., ->[i][i]
+        // 역방향 : [0][4], [1][3],..,  ->[i][(SIZE - 1) - i]
+        int cnt1 = 0, cnt2 = 0;
+        for ( int i = 0 ; i < SIZE; i++ ) {
+            // 정방향
+            if ( board[i][i] == 0  ) {
+                cnt1++;
+            }
+
+            // 역방향
+            if ( board[i][(SIZE - 1) - i] == 0 ) {
+                cnt2++;
+            }
+
+        }
+
+        if ( cnt1 == SIZE ) {
+            bingo++;
+        }
+
+        if ( cnt2 == SIZE ) {
+            bingo++;
+        }
 
         return bingo;
     }
