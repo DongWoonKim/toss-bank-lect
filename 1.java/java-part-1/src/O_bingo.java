@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class O_bingo {
 
     // [요구사항]
@@ -20,13 +22,31 @@ public class O_bingo {
 
     }
 
+    public static void shuffleBoard(int[][] board) {
+
+        Random rand = new Random();
+        for ( int k = 0; k < 100; k++ ) {
+
+            int r1 = rand.nextInt(SIZE);
+            int c1 = rand.nextInt(SIZE);
+            int r2 = rand.nextInt(SIZE);
+            int c2 = rand.nextInt(SIZE);
+
+            int temp = board[r1][c1];
+            board[r1][c1] = board[r2][c2];
+            board[r2][c2] = temp;
+        }
+
+    }
+
     static void main(String[] args) {
 
         // 1. 판을 채워주세요.
         // fillBoard함수에서 1~25까지 값을 셋팅해주세요.
         int[][] board = new int[SIZE][SIZE];
         fillBoard( board );
-        
+        shuffleBoard( board );
+
 
     }
 }
