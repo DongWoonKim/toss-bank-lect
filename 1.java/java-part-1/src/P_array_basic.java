@@ -1,8 +1,13 @@
+import java.util.Random;
+
 public class P_array_basic {
 
     // [요구사항]
     // 점수 배열의 합계, 평균, 최고점, 최저점, 평균 이상 인원을 구한다.
     // 주사위를 1000번 굴려 눈마다 몇 번 나왔는지 센다
+
+    static final int DICE_ROLLS = 1000;
+
     public static void printArray(int[] arr) {
         System.out.print("[");
         for ( int i = 0; i < arr.length; i++ ) {
@@ -65,6 +70,30 @@ public class P_array_basic {
         return cnt;
     }
 
+    public static int[] rollDice(int times) {
+        Random rand = new Random();
+        int[] count = new int[7];
+
+        for ( int i = 0; i < times; i++ ) {
+            int dice = rand.nextInt(6) + 1; // 1 ~ 6
+            count[dice]++;
+        }
+
+        return count;
+    }
+
+    public static void printDice(int[] count) {
+
+        for ( int i = 1; i < count.length; i++ ) {
+            System.out.println(i + " : " + count[i] + "번");
+            for ( int j = 0; j < count[i] / 10; j++ ) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+    }
+
     static void main(String[] args) {
 
         int[] scores = {85, 92, 78, 64, 99, 71, 88};
@@ -82,5 +111,9 @@ public class P_array_basic {
         System.out.println("최저점 : " + scores[minIdx] + " (" + minIdx + ")");
         System.out.println("평균 이상 : " + countAbove(scores, avg) + "명");
 
+        int[] count = rollDice(DICE_ROLLS);
+        printDice(count);
+
+        System.out.println("합계 : " + sum(count) + "번");
     }
 }
