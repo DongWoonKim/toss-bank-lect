@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class O_bingo {
 
@@ -117,6 +118,13 @@ public class O_bingo {
         return bingo;
     }
 
+    public static int getNumber() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("번호를 입력하세요.");
+
+        return sc.nextInt();
+    }
+
     static void main(String[] args) {
 
         // 1. 판을 채워주세요.
@@ -133,12 +141,19 @@ public class O_bingo {
             int bingo = countBingo( board );
             System.out.println("현재 빙고 : " + bingo + "줄");
 
-            if (  ) {
+            if ( bingo >= GOAL ) {
                 // 빙고 ~줄 완성! ~번만에 성공했습니다.
-                System.out.println();
+                System.out.println("빙고 " + bingo + "줄 완성!" + count + "번 만에 성공했습니다.");
                 return;
             }
 
+            int num = getNumber();
+            if ( markNumber(board, num) ) {
+                count++;
+            } else {
+                System.out.println("이미 지웠거나 없는 번호입니다.");
+            }
+            System.out.println();
         }
 
 
