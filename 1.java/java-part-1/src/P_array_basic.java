@@ -1,0 +1,39 @@
+public class P_array_basic {
+
+    // [요구사항]
+    // 점수 배열의 합계, 평균, 최고점, 최저점, 평균 이상 인원을 구한다.
+    // 주사위를 1000번 굴려 눈마다 몇 번 나왔는지 센다
+    public static void printArray(int[] arr) {
+        System.out.print("[");
+        for ( int i = 0; i < arr.length; i++ ) {
+            System.out.print(arr[i]);
+            if ( i < arr.length - 1 ) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println("]");
+    }
+
+    public static int sum(int[] arr) {
+        int total = 0;
+
+        for ( int i = 0; i < arr.length; i++ ) {
+            total += arr[i];
+        }
+
+        return total;
+    }
+
+    static void main(String[] args) {
+
+        int[] scores = {85, 92, 78, 64, 99, 71, 88};
+
+        System.out.println("점수");
+        printArray(scores);
+
+        double avg = average(scores);
+        System.out.println("합계 : " + sum(scores));
+        System.out.printf("평균 : %.2f\n", avg);
+
+    }
+}
