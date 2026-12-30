@@ -47,6 +47,12 @@ public class S_queue {
         System.out.println();
     }
 
+    // ==== 원형 큐 ====
+    // 당기기 없이 front(꺼낼 위치), rear(넣을 위치)만 움직인다.
+    // 끝 칸 다음은 다시 0번 칸 -> (위치 + 1) % SIZE
+    static int[] cq = new int[SIZE];
+    static int front = 0, rear = 0, cqCnt = 0;
+
 
     static void main(String[] args) {
 
@@ -57,6 +63,20 @@ public class S_queue {
         printQueue();
         System.out.println("dequeue : " + dequeue());
         printQueue();
+
+
+        System.out.println("==== 원형 큐 ====");
+        for( int i = 1; i <= SIZE; i++ ) {
+            cqEnqueue(i);
+        }
+        System.out.println("cq dequeue : " + cqDequeue());
+        System.out.println("cq dequeue : " + cqDequeue());
+        cqEnqueue(6);
+        cqEnqueue(7);
+
+        printCq();
+        System.out.println("dequeue : " + dequeue());
+
 
     }
 }
