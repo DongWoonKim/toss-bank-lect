@@ -1,0 +1,52 @@
+public class S_queue {
+    // [요구사항]
+    // 배열로 큐와 원형 큐를 직접 구현한다.
+
+    static final int SIZE = 5;
+    // ==== 큐 ====
+    // 먼저 넣은 것이 먼저 나온다. (FIFO-First In First Out)
+    // 꺼낼 때마다 뒤 값들을 한 칸씩 앞으로 당긴다.
+    static int[] queue = new int[SIZE];
+    static int queueCnt = 0;
+
+    public static void enqueue(int value) {
+
+        if ( queueCnt == SIZE ) {
+            System.out.println("큐가 가득 찼습니다.");
+            return;
+        }
+
+        queue[queueCnt] = value;
+        queueCnt++;
+    }
+
+    public static int dequeue() {
+
+        if ( queueCnt == 0 ) {
+            System.out.println("큐가 비어 있습니다.");
+            return -1;
+        }
+
+        int value = queue[0];
+
+        for ( int i = 0; i < queueCnt - 1; i++ ) {
+            queue[i] = queue[i+1];
+        }
+        queueCnt--;
+
+        return value;
+    }
+
+
+    static void main(String[] args) {
+
+        System.out.println("==== 큐 ====");
+        enqueue(1);
+        enqueue(2);
+        enqueue(3);
+        printQueue();
+        System.out.println("dequeue : " + dequeue());
+        printQueue();
+
+    }
+}
