@@ -21,13 +21,24 @@ public class R_binary_search {
         return -1;
     }
 
+    public static int binarySearch(int[] arr, int target) {
+
+        compareCnt = 0;
+        
+
+        return -1;
+    }
+
     public static void compare(int[] arr, int target) {
 
         System.out.println("[" + target + " 찾기]");
         int idx1 = linearSearch(arr, target);
         int cnt1 = compareCnt;
+        int idx2 = binarySearch(arr, target);
+        int cnt2 = compareCnt;
 
         System.out.println("선형 탐색 : 인덱스 " + idx1 + ", " + cnt1 + "번 비교");
+        System.out.println("이진 탐색 : 인덱스 " + idx2 + ", " + cnt2 + "번 비교");
 
     }
 
