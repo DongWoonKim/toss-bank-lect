@@ -37,6 +37,16 @@ public class S_queue {
         return value;
     }
 
+    public static void printQueue() {
+        for ( int i = 0; i < queueCnt; i++ ) {
+            System.out.print(queue[i]);
+            if ( i < queueCnt - 1 ) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println();
+    }
+
 
     static void main(String[] args) {
 
