@@ -56,13 +56,38 @@ public class S_queue {
     public static void cqEnqueue(int value) {
 
         if ( cqCnt == SIZE ) {
-            System.out.println("원형 큐가 가득 찼스니다.");
+            System.out.println("원형 큐가 가득 찼습니다.");
             return;
         }
 
         cq[rear] = value;
         rear = (rear + 1) % SIZE;
         cqCnt++;
+    }
+
+    public static int cqDequeue() {
+
+        if ( cqCnt == 0 ) {
+            System.out.println("원형 큐가 비어있습니다. ");
+            return -1;
+        }
+
+        int value = cq[front];
+        front = (front + 1) % SIZE;
+        cqCnt--;
+
+        return value;
+    }
+
+    public static void printCq() {
+
+        for ( int i = 0; i < cqCnt; i++ ) {
+            System.out.print(cq[(front + i) % SIZE]);
+            if ( i < cqCnt - 1 ) {
+                System.out.print(", ");
+            }
+        }
+
     }
 
 
@@ -87,7 +112,6 @@ public class S_queue {
         cqEnqueue(7);
 
         printCq();
-        System.out.println("dequeue : " + dequeue());
 
 
     }
