@@ -21,10 +21,31 @@ public class R_binary_search {
         return -1;
     }
 
+    // 이진탐색 : 가운데 값과 비교해서 찾는 범위를 반씩 줄인다.
+    // 정렬된 배열에서만 가능하다.
     public static int binarySearch(int[] arr, int target) {
 
         compareCnt = 0;
-        
+
+        int low = 0;
+        int high = arr.length - 1;
+
+        while ( low <= high ) {
+            int mid = (low + high) / 2;
+            compareCnt++;
+            System.out.println(" low : " + low + ", mid : " + mid + ", high : " + high + " => " + arr[mid]);
+
+            if ( arr[mid] == target ) {
+                return mid;
+            } else if ( arr[mid] < target ) {
+                // 가운데보다 크다 -> 오른쪽 절반만 남긴다.
+                low = mid + 1;
+            } else {
+                // 가운데보다 작다 -> 왼쪽 절반만 남긴다.
+                high = mid - 1;
+            }
+        }
+
 
         return -1;
     }
