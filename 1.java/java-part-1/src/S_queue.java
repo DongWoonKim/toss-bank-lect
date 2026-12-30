@@ -53,6 +53,18 @@ public class S_queue {
     static int[] cq = new int[SIZE];
     static int front = 0, rear = 0, cqCnt = 0;
 
+    public static void cqEnqueue(int value) {
+
+        if ( cqCnt == SIZE ) {
+            System.out.println("원형 큐가 가득 찼스니다.");
+            return;
+        }
+
+        cq[rear] = value;
+        rear = (rear + 1) % SIZE;
+        cqCnt++;
+    }
+
 
     static void main(String[] args) {
 
